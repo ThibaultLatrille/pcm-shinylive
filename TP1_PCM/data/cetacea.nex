@@ -1,0 +1,173 @@
+#NEXUS
+[R-package APE, Tue Mar 28 12:49:29 2023]
+
+BEGIN TAXA;
+	DIMENSIONS NTAX = 80;
+	TAXLABELS
+		Balaena_mysticetus
+		Eubalaena_australis
+		Eubalaena_glacialis
+		Eubalaena_japonica
+		Caperea_marginata
+		Eschrichtius_robustus
+		Balaenoptera_acutorostrata
+		Balaenoptera_bonaerensis
+		Balaenoptera_physalus
+		Megaptera_novaeangliae
+		Balaenoptera_musculus
+		Balaenoptera_omurai
+		Balaenoptera_borealis
+		Balaenoptera_edeni
+		Kogia_breviceps
+		Platanista_gangetica
+		Tasmacetus_shepherdi
+		Berardius_arnuxii
+		Berardius_bairdii
+		Ziphius_cavirostris
+		Indopacetus_pacificus
+		Hyperoodon_ampullatus
+		Hyperoodon_planifrons
+		Mesoplodon_bidens
+		Mesoplodon_ginkgodens
+		Mesoplodon_europaeus
+		Mesoplodon_mirus
+		Mesoplodon_bowdoini
+		Mesoplodon_carlhubbsi
+		Mesoplodon_layardii
+		Mesoplodon_hectori
+		Mesoplodon_densirostris
+		Mesoplodon_stejnegeri
+		Mesoplodon_grayi
+		Mesoplodon_perrini
+		Mesoplodon_peruvianus
+		Lipotes_vexillifer
+		Inia_geoffrensis
+		Pontoporia_blainvillei
+		Delphinapterus_leucas
+		Monodon_monoceros
+		Neophocaena_phocaenoides
+		Phocoena_phocoena
+		Phocoena_sinus
+		Phocoena_dioptrica
+		Phocoena_spinipinnis
+		Orcinus_orca
+		Orcaella_brevirostris
+		Grampus_griseus
+		Pseudorca_crassidens
+		Feresa_attenuata
+		Peponocephala_electra
+		Globicephala_macrorhynchus
+		Globicephala_melas
+		Lagenorhynchus_albirostris
+		Lagenorhynchus_acutus
+		Lissodelphis_borealis
+		Lissodelphis_peronii
+		Cephalorhynchus_hectori
+		Cephalorhynchus_commersonii
+		Cephalorhynchus_eutropia
+		Lagenorhynchus_obscurus
+		Lagenorhynchus_obliquidens
+		Cephalorhynchus_heavisidii
+		Lagenorhynchus_australis
+		Lagenorhynchus_cruciger
+		Steno_bredanensis
+		Sotalia_fluviatilis
+		Sotalia_guianensis
+		Lagenodelphis_hosei
+		Stenella_longirostris
+		Stenella_attenuata
+		Tursiops_aduncus
+		Tursiops_truncatus
+		Sousa_chinensis
+		Stenella_clymene
+		Stenella_coeruleoalba
+		Stenella_frontalis
+		Delphinus_capensis
+		Delphinus_delphis
+	;
+END;
+BEGIN TREES;
+	TRANSLATE
+		1	Balaena_mysticetus,
+		2	Eubalaena_australis,
+		3	Eubalaena_glacialis,
+		4	Eubalaena_japonica,
+		5	Caperea_marginata,
+		6	Eschrichtius_robustus,
+		7	Balaenoptera_acutorostrata,
+		8	Balaenoptera_bonaerensis,
+		9	Balaenoptera_physalus,
+		10	Megaptera_novaeangliae,
+		11	Balaenoptera_musculus,
+		12	Balaenoptera_omurai,
+		13	Balaenoptera_borealis,
+		14	Balaenoptera_edeni,
+		15	Kogia_breviceps,
+		16	Platanista_gangetica,
+		17	Tasmacetus_shepherdi,
+		18	Berardius_arnuxii,
+		19	Berardius_bairdii,
+		20	Ziphius_cavirostris,
+		21	Indopacetus_pacificus,
+		22	Hyperoodon_ampullatus,
+		23	Hyperoodon_planifrons,
+		24	Mesoplodon_bidens,
+		25	Mesoplodon_ginkgodens,
+		26	Mesoplodon_europaeus,
+		27	Mesoplodon_mirus,
+		28	Mesoplodon_bowdoini,
+		29	Mesoplodon_carlhubbsi,
+		30	Mesoplodon_layardii,
+		31	Mesoplodon_hectori,
+		32	Mesoplodon_densirostris,
+		33	Mesoplodon_stejnegeri,
+		34	Mesoplodon_grayi,
+		35	Mesoplodon_perrini,
+		36	Mesoplodon_peruvianus,
+		37	Lipotes_vexillifer,
+		38	Inia_geoffrensis,
+		39	Pontoporia_blainvillei,
+		40	Delphinapterus_leucas,
+		41	Monodon_monoceros,
+		42	Neophocaena_phocaenoides,
+		43	Phocoena_phocoena,
+		44	Phocoena_sinus,
+		45	Phocoena_dioptrica,
+		46	Phocoena_spinipinnis,
+		47	Orcinus_orca,
+		48	Orcaella_brevirostris,
+		49	Grampus_griseus,
+		50	Pseudorca_crassidens,
+		51	Feresa_attenuata,
+		52	Peponocephala_electra,
+		53	Globicephala_macrorhynchus,
+		54	Globicephala_melas,
+		55	Lagenorhynchus_albirostris,
+		56	Lagenorhynchus_acutus,
+		57	Lissodelphis_borealis,
+		58	Lissodelphis_peronii,
+		59	Cephalorhynchus_hectori,
+		60	Cephalorhynchus_commersonii,
+		61	Cephalorhynchus_eutropia,
+		62	Lagenorhynchus_obscurus,
+		63	Lagenorhynchus_obliquidens,
+		64	Cephalorhynchus_heavisidii,
+		65	Lagenorhynchus_australis,
+		66	Lagenorhynchus_cruciger,
+		67	Steno_bredanensis,
+		68	Sotalia_fluviatilis,
+		69	Sotalia_guianensis,
+		70	Lagenodelphis_hosei,
+		71	Stenella_longirostris,
+		72	Stenella_attenuata,
+		73	Tursiops_aduncus,
+		74	Tursiops_truncatus,
+		75	Sousa_chinensis,
+		76	Stenella_clymene,
+		77	Stenella_coeruleoalba,
+		78	Stenella_frontalis,
+		79	Delphinus_capensis,
+		80	Delphinus_delphis
+	;
+	TREE * UNTITLED = [&R] (((1:8.576767667,(2:1.2785565,(3:0.188283,4:0.188283):1.0902735):7.298211167):19.25722349,(5:25.8431867,(6:18.09469078,(((7:5.36052,8:5.36052):9.85331,(9:10.603,10:10.603):4.61083):0.9551497,(11:12.964179,(12:11.48959867,(13:5.343378,14:5.343378):6.146220667):1.474580333):3.2048007):1.925711078):7.748495922):1.990804459):7.59079832,(15:33.41565575,(16:32.37682663,((17:19.01468022,((18:6.34308,19:6.34308):11.51501136,(20:15.54982262,((21:11.0056,(22:8.05963,23:8.05963):2.94597):3.387393179,(24:12.91641958,(25:8.9424795,(26:8.2350589,(27:7.719349333,((28:4.775382,(29:4.19739,30:4.19739):0.577992):2.426829917,(31:6.3650783,((32:4.89281,33:4.89281):0.8928451667,(34:5.078518,(35:4.11624,36:4.11624):0.962278):0.7071371667):0.5794231333):0.8371336167):0.5171374167):0.5157095667):0.7074206):3.973940077):1.476573602):1.156829439):2.308268743):1.156588864):12.69987258,((37:24.33377,(38:18.2518,39:18.2518):6.08197):1.393401756,(((40:5.12623,41:5.12623):8.5701985,((42:4.6079505,43:4.6079505):0.6997065,(44:4.663665,(45:3.38139,46:3.38139):1.282275):0.643992):8.3887715):3.889962789,(47:10.53477675,((48:8.171347917,(49:5.9927975,(50:5.41423,(51:4.38738,(52:2.97711,(53:1.43884,54:1.43884):1.53827):1.41027):1.02685):0.5785675):2.178550417):1.201416668,(55:8.654199346,((56:6.8667869,((57:1.2997,58:1.2997):3.898532375,((59:3.213115,(60:1.73913,61:1.73913):1.473985):1.275699333,(62:3.716249375,(63:2.817687833,(64:1.983122,(65:1.46913,66:1.46913):0.513992):0.8345658333):0.8985615417):0.7725649583):0.7094180417):1.668554525):1.198846882,((67:5.8148,(68:3.06083,69:3.06083):2.75397):1.59341075,((70:3.31111,71:3.31111):0.9545613,((72:2.9208305,(73:2.08684,74:2.08684):0.8339905):0.5711356905,(75:2.7191175,(76:1.8196976,((77:0.85942,78:0.85942):0.5088513333,(79:0.786849,80:0.786849):0.5814223333):0.4514262667):0.8994199):0.7728486905):0.7737051095):3.14253945):0.6574230318):0.5885655643):0.7185652385):1.162012165):7.051614539):8.140780467):5.987381052):0.6622738189):1.03882912):2.009133733);
+END;

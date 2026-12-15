@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>PCM TP3 — student – PCM — Phylogenetic Comparative Methods (browser edition)</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-445b8638c3d06994fee0907d791121c4.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<meta name="shinylive:serviceworker_dir" content=".">
+<script src="site_libs/quarto-contrib/shinylive-0.11.1/shinylive/load-shinylive-sw.js" type="module"></script>
+<script src="site_libs/quarto-contrib/shinylive-0.11.1/shinylive/run-python-blocks.js" type="module"></script>
+<link href="site_libs/quarto-contrib/shinylive-0.11.1/shinylive/shinylive.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/shinylive-quarto-css/shinylive-quarto.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-fixed fullcontent quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">PCM — Phylogenetic Comparative Methods (browser edition)</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html"> 
+<span class="menu-text">PCM — Phylogenetic Comparative Methods</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./tp1.html"> 
+<span class="menu-text">PCM TP1 — student</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./tp2.html"> 
+<span class="menu-text">PCM TP2 — student</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="./tp3.html" aria-current="page"> 
+<span class="menu-text">PCM TP3 — student</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./tp4.html"> 
+<span class="menu-text">PCM TP4 — student</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./tp5.html"> 
+<span class="menu-text">PCM TP5 — student</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-corrections" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Corrections</span>
+    </a>
+    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-corrections">    
+        <li>
+    <a class="dropdown-item" href="./tp1-correction.html">
+ <span class="dropdown-text">PCM TP1 — correction</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./tp2-correction.html">
+ <span class="dropdown-text">PCM TP2 — correction</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./tp3-correction.html">
+ <span class="dropdown-text">PCM TP3 — correction</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./tp4-correction.html">
+ <span class="dropdown-text">PCM TP4 — correction</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./tp5-correction.html">
+ <span class="dropdown-text">PCM TP5 — correction</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">PCM TP3 — student</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<pre class="shinylive-r" data-engine="r"><code>#| '!! shinylive warning !!': |
+#|   shinylive does not work in self-contained HTML documents.
+#|   Please set `embed-resources: false` in your metadata.
+#| standalone: true
+#| components: [editor, viewer]
+# **Execute this cell before any work:**
+
+options(repr.plot.width=20, repr.plot.height=20)
+setwd("TP3_speciestree/")
+
+astral.path = "Install/astral.5.7.8.jar"
+library("AstralPlane")
+library("ape")</code></pre>
+<section id="gene-trees-and-species-trees-estimation" class="level1">
+<h1>Gene trees and species trees estimation</h1>
+<pre class="shinylive-r" data-engine="r"><code>#| '!! shinylive warning !!': |
+#|   shinylive does not work in self-contained HTML documents.
+#|   Please set `embed-resources: false` in your metadata.
+#| standalone: true
+#| components: [editor, viewer]
+# Last week, we saw that different genes can generate conflicting phylogenies. If we want to create a phylogenetic tree that best represents a species evolutionary history, we need to integrate the discrepancies found among gene trees and find consensus phylogenies. Additionally, we need to have a good image of the uncertainties associated with species tree reconstruction.
+</code></pre>
+<section id="part-1.-astral" class="level3">
+<h3 class="anchored" data-anchor-id="part-1.-astral">Part 1. ASTRAL</h3>
+<pre class="shinylive-r" data-engine="r"><code>#| '!! shinylive warning !!': |
+#|   shinylive does not work in self-contained HTML documents.
+#|   Please set `embed-resources: false` in your metadata.
+#| standalone: true
+#| components: [editor, viewer]
+# We will use ASTRAL-III to estimate clownfish species tree given a set of gene trees with the R package `AstralPlane`, which is meant to facilitate running ASTRAL-III analyses and plotting the results (https://github.com/chutter/AstralPlane). 
+#
+# **Open the AstralPlane github page to find the package's documentation**
+</code></pre>
+<p>First, we will estimate clownfish species tree using the trees obtained for different chromosomes (see TP_phyml). We will also provide a copy of the chromosomes’ trees in <code>./data/Chromosome_trees</code></p>
+<pre class="shinylive-r" data-engine="r"><code>#| '!! shinylive warning !!': |
+#|   shinylive does not work in self-contained HTML documents.
+#|   Please set `embed-resources: false` in your metadata.
+#| standalone: true
+#| components: [editor, viewer]
+# We set up the analysis by providing the path to directory containing the trees and the name for the outputs and the results. For more information, see `?setupAstral`
+
+tree.dir = "./data/Chromosome_trees/"
+save.name = "./results/ClownfishAstralTree_Chrom"
+
+setupAstral(genetree.folder = tree.dir,
+            output.name = save.name,
+            make.polytomy = TRUE,
+            polytomy.limit = 10,
+            overwrite = TRUE)
+# Have a look at the resulting file to understand what `setupAstral`is doing. Once the needed files are prepared, we can run ASTRAL with the function `runAstral`.
+
+runAstral(input.genetrees = save.name,
+          output.name = save.name,
+          astral.path = astral.path,
+          astral.t = 2,
+          quiet = FALSE,
+          overwrite = TRUE)
+# Open and have a look at the result of `runAstral` (`ClownfishAstralTree_Chrom_astral.tre`). 
+#
+# **Q.What is the information annotated at each node?** See the documentation in [ASTRAL github](https://github.com/smirarab/ASTRAL/blob/master/astral-tutorial.md#extensive-branch-annotations) for help.
+
+# We can then import the result of ASTRAL into the AstralPlane format and plot the resulting tree. We root the tree using *P.biaculeatus* as outgroup.
+
+outgroups = "P.biaculeatus"
+astral.data = createAstralPlane(astral.tree = save.name,
+                                outgroups = outgroups,
+                                tip.length = 1)
+
+astralProjection(astral.plane = astral.data,
+                 pie.data = "genetree", 
+                 pie.plot = T,
+                 pie.colors = c("purple", "blue", "green"), 
+                 local.posterior = F,
+                 node.label.size = 2,
+                 tip.label.size = 2,
+                 pie.chart.size = 0.8)
+nodelabels(text = round(astral.data@nodeData$pp1,2), 
+           node = astral.data@nodeData$node,
+           frame="none", adj = c(-0.3, 0.3),  cex = 2)</code></pre>
+<p><strong>Q. Have a look at the obtained tree. What do the branch lengths represent?</strong></p>
+<pre class="shinylive-r" data-engine="r"><code>#| '!! shinylive warning !!': |
+#|   shinylive does not work in self-contained HTML documents.
+#|   Please set `embed-resources: false` in your metadata.
+#| standalone: true
+#| components: [editor, viewer]
+# Above, we estimated the species tree using ASTRAL and the 6 chromosomes trees. However, ASTRAL needs in reality more gene trees to be able to accurately estimate the species tree. Indeed, the following warning message is printed when running the program outside nuvolos. 
+#
+# &lt;span style="color:red"&gt;**You may want to ignore posterior probabilities and other statistics related to the branches because the effective number of genes impacting it is only 6&lt;/span&gt;**
+#
+# We provided in `./data/Gene_trees/` a total of 300 gene trees for clownfishes. The file is already in the needed ASTRAL format. Estimate again the clownfish species tree with ASTRAL, this time using these 300 gene trees. Plot the resulting species tree.
+
+runAstral(input.genetrees = "./data/Gene_trees/ClownfishGeneTrees.300Trees.trees",
+          output.name = "./results/ClownfishAstralTree_GeneTrees",
+          astral.path = astral.path,
+          astral.t = 2,
+          quiet = FALSE,
+          load.tree = FALSE,
+          multi.thread = TRUE,
+          overwrite = FALSE,
+          memory = "2g")
+
+astral.data = createAstralPlane(astral.tree = "./results/ClownfishAstralTree_GeneTrees",
+                                outgroups = "P.biaculeatus",
+                                tip.length = 1)
+
+astralProjection(astral.plane = astral.data,
+                 pie.data = "genetree", 
+                 pie.plot = T,
+                 pie.colors = c("purple", "blue", "green"), 
+                 local.posterior = F,
+                 node.label.size = 2,
+                 tip.label.size = 1,
+                 pie.chart.size = 0.8)
+nodelabels(text = round(astral.data@nodeData$pp1,2), 
+           node = astral.data@nodeData$node,
+           frame="none", adj = c(-0.3, 0.3),  cex = 2)</code></pre>
+<p><strong>Q. What differences can you see between the species tree obtained with these 300 gene trees and the one obtained above with only 6 chromosomal trees?</strong></p>
+<pre class="shinylive-r" data-engine="r"><code>#| '!! shinylive warning !!': |
+#|   shinylive does not work in self-contained HTML documents.
+#|   Please set `embed-resources: false` in your metadata.
+#| standalone: true
+#| components: [editor, viewer]
+# ### Part 2. StarBEAST2
+</code></pre>
+<p>We will use a full Bayesian framework for species tree estimation. The statistical approach is called BEAST2 (see <a href="https://doi.org/10.1093/molbev/msp274">Heled and Drummond, 2010; Mol Biol Evol</a>). We will infer the species tree of clownfish that is most probable given the multi-locus sequence data available from last practical (alignments of chromosomes 02, 08, 10, 18, 22 and the mitochondrial DNA, for a total of six loci).</p>
+<p>For more up to date information, check out the github: https://github.com/genomescale/starbeast2</p>
+<pre class="shinylive-r" data-engine="r"><code>#| '!! shinylive warning !!': |
+#|   shinylive does not work in self-contained HTML documents.
+#|   Please set `embed-resources: false` in your metadata.
+#| standalone: true
+#| components: [editor, viewer]
+# ### Option 1. I want to do the practical with a graphical interface, on my computer (but I have to install Beast)
+#
+# You will need to install the following software available : [BEAST2](http://www.beast2.org) and [Tracer](https://github.com/beast-dev/tracer/releases).
+#
+# **Setting up and running the analyses**
+#
+# `BEAST2` uses a specific *XML* format, but there is a software called `BEAUti` to easily create the input data file.
+#
+# Once you have the data in your home directory, you can start the analyses.
+#
+# 1.  Open `BEAUti` and install the package `StarBeast2` (menu `File` $\rightarrow$ `Manage packages`). You might have to restart `BEAUti`
+#
+# 2.  In `BEAUti`, select `File` $\rightarrow$ `Template` and choose `StarBeast2`
+#
+# 3.  Import successively the six DNA regions for the clownfish (drop the files or click the '+' at the bottom of the window).
+#     It can read directly the `fasta` files, but make sure that it load the data as **nucleotides**.
+#
+# 4.  The DNA regions are all from different chromosomes and we can expect recombination to happen between them.
+#     We should thus unlink the topologies for each of these regions (column `Tree` in the `Partitions` tab).
+#
+# 5.  Set `Taxon sets` to define the different species that we have.
+#     You can use the `Guess` button for this, click the `split on character` and enter "." and take group 2.
+#
+# 6.  Leave the `Gene Ploidy` level to 2.0 for the nuclear DNA and to 1.0 for the mtDNA.
+#
+# 7.  Leave the `Population Model` to the default value, which is called `Analytical Population Size Integration`.
+#
+# 8.  Set the `Site Model` for each DNA region to what was estimated for the PhyML analyses.
+#     Take particular care to the following parameters:
+#
+#     -   do not estimate the substitution rate. It should be normalized to 1 as explained in the first part of the lecture.
+#
+#     -   if the model uses a Gamma distribution, set the `Gamma Category Count` to 4 and estimate the `Shape` parameter.
+#
+#     -   if the model uses a proportion of invariant sites, change this proportion to 0.5 and click the `estimate` button on the right of the window.
+#
+# 9.  Set the `Clock Model` by assuming a strict clock (for simplicity).
+#     We will not estimate the rate for each DNA region.
+#
+# 10. Leave the `Priors` and `MCMC` to the default values
+#
+# 11. Save the `BEAST2` XML file, but leave the `BEAUti` software open.
+#
+# 12. Run `BEAST2`
+
+</code></pre>
+<p>Once the analysis is done, check the log file created by <code>BEAST2</code> in the software <code>Tracer</code>. See the documentation at <a href="https://beast.community/analysing_beast_output">Analysing BEAST output using Tracer</a>.</p>
+<p>If the MCMC run looks fine, summarize the sample of plausible trees using the software <code>TreeAnnotator</code>, which is found in the <code>BEAST2</code> folder.</p>
+<ol type="1">
+<li><p>Set the burnin based on the <code>Tracer</code> output</p></li>
+<li><p>Set the posterior probability limit to 0.5 (we don’t want clades that appear in less than 50% of the trees)</p></li>
+<li><p>Select the <code>Maximum clade credibility tree</code> and <code>Median heights</code> for node heights.</p></li>
+<li><p>Use the species trees as input.</p></li>
+<li><p>Visualize the resulting species tree using <code>FigTree</code>, <code>Seaview</code>, or with <code>R</code> as seen in the first practical.</p></li>
+<li><p>Do the same for each of the gene trees.</p></li>
+</ol>
+<pre class="shinylive-r" data-engine="r"><code>#| '!! shinylive warning !!': |
+#|   shinylive does not work in self-contained HTML documents.
+#|   Please set `embed-resources: false` in your metadata.
+#| standalone: true
+#| components: [editor, viewer]
+</code></pre>
+</section>
+<section id="questions" class="level3">
+<h3 class="anchored" data-anchor-id="questions">Questions</h3>
+<ul>
+<li><p>Is the species obtained by <code>BEAST2</code> the same as the <code>PhyML</code> trees? Why?</p></li>
+<li><p>Is the species obtained by <code>BEAST2</code> the same as the <code>ASTRAL</code> tree? Why?</p></li>
+<li><p>Which gene trees are incongruent with the species tree?</p></li>
+</ul>
+<pre class="shinylive-r" data-engine="r"><code>#| '!! shinylive warning !!': |
+#|   shinylive does not work in self-contained HTML documents.
+#|   Please set `embed-resources: false` in your metadata.
+#| standalone: true
+#| components: [editor, viewer]
+</code></pre>
+</section>
+<section id="option-2.-i-want-to-do-the-pratical-in-command-line-on-nuvolos" class="level3">
+<h3 class="anchored" data-anchor-id="option-2.-i-want-to-do-the-pratical-in-command-line-on-nuvolos">Option 2. I want to do the pratical in command line, on nuvolos</h3>
+<p>We first just check that beast is installed, and which version. Then we add the module StarBEAST2 that will be necessary for our analysis.</p>
+<pre class="shinylive-r" data-engine="r"><code>#| '!! shinylive warning !!': |
+#|   shinylive does not work in self-contained HTML documents.
+#|   Please set `embed-resources: false` in your metadata.
+#| standalone: true
+#| components: [editor, viewer]
+options(repr.plot.width=16, repr.plot.height=8)
+
+# exec_shell is a function that will be used to execute a shell command
+exec_shell &lt;- function(shell_command){cat(system(shell_command, intern=TRUE), sep='\n')}
+exec_shell("beast -version")
+# This should not bee needed
+#exec_shell("packagemanager -add StarBEAST2")
+#exec_shell("packagemanager -add starbeast2")
+# Unfortunately, the software `BEAUti` necessary to the generate the configuration input file requires a graphical interface, and thus cannot run on nuvolos.
+# We have already created this file `data/clownfish.xml`, open the file as a text file to see what it contains.
+# See the section [Setting up and running the analyses](#Setting-up-and-running-the-analyses) in option 2 to see how this file has been generated with `BEAUti`.
+#
+#
+# Run beast with the file `data/clownfish.xml`, you can make test in the terminal (`File` $\rightarrow$ `New` $\rightarrow$ `Terminal`) before pasting the final command in the Jupyter Notebook.
+#
+# The help message for beast is the following:
+
+# ```
+# Usage: beast [-window] [-options] [-working] [-seed] [-prefix &lt;PREFIX&gt;] [-statefile &lt;STATEFILE&gt;] [-overwrite] [-resume] [-validate] [-errors &lt;i&gt;] [-threads &lt;i&gt;] [-java] [-noerr] [-loglevel &lt;LEVEL&gt;] [-instances &lt;i&gt;] [-beagle] [-beagle_info] [-beagle_order &lt;order&gt;] [-beagle_CPU] [-beagle_GPU] [-beagle_SSE] [-beagle_single] [-beagle_double] [-beagle_scaling &lt;default|none|dynamic|always&gt;] [-help] [-version] [-strictversions] [-D &lt;DEFINITIONS&gt;] [-DF &lt;DEFINITIONFILE&gt;] [-DFout &lt;DEFINITIONRESULTFILE&gt;] [-sampleFromPrior] [&lt;input-file-name&gt;]
+#     -window Provide a console window
+#     -options Display an options dialog
+#     -working Change working directory to input file's directory
+#     -seed Specify a random number generator seed
+#     -prefix Specify a prefix for all output log filenames
+#     -statefile Specify the filename for storing/restoring the state
+#     -overwrite Allow overwriting of log files
+#     -resume Allow appending of log files
+#     -validate Parse the XML, but do not run -- useful for debugging XML
+#     -errors Specify maximum number of numerical errors before stopping
+#     -threads The number of computational threads to use (default 1), -1 for number of cores
+#     -java Use Java only, no native implementations
+#     -noerr Suppress all output to standard error
+#     -loglevel error,warning,info,debug,trace
+#     -instances divide site patterns amongst number of threads (use with -threads option)
+#     -beagle Use beagle library if available
+#     -beagle_info BEAGLE: show information on available resources
+#     -beagle_order BEAGLE: set order of resource use
+#     -beagle_CPU BEAGLE: use CPU instance
+#     -beagle_GPU BEAGLE: use GPU instance if available
+#     -beagle_SSE BEAGLE: use SSE extensions if available
+#     -beagle_single BEAGLE: use single precision if available
+#     -beagle_double BEAGLE: use double precision if available
+#     -beagle_scaling BEAGLE: specify scaling scheme to use
+#     -help Print this information and stop
+#     -version Print version and stop
+#     -strictversions Use only package versions as specified in the 'required' attribute
+#     -D attribute-value pairs to be replaced in the XML, e.g., -D "arg1=10,arg2=20"
+#     -DF as -D, but attribute-value pairs defined in file in JSON format
+#     -DFout BEAST XML file written when -DF option is used
+#     -sampleFromPrior samples from prior for MCMC analysis (by adding sampleFromPrior="true" in the first run element)
+#
+#   Example: beast test.xml
+#   Example: beast -window test.xml
+#   Example: beast -help
+# ```
+
+# &lt;span style="color:red"&gt;**Note: For the length of the TP, we've edited the number of iterations (MCMC runs) to 5 million but if you're running on your data, this should run for longer until it converges.**
+
+# ### Running BEAST takes time (approx 30 min), do NOT refresh the kernel otherwise you will lose EVERYTHING.
+
+exec_shell("beast -prefix results/ data/clownfish.xml")</code></pre>
+<p>Summarize the sample of plausible trees using the software <code>treeannotator</code>, see the documentation <a href="https://beast.community/treeannotator">here</a>.</p>
+<ol type="1">
+<li><p>Set the burnin to 10%.</p></li>
+<li><p>Set the posterior probability limit to 0.5 (we don’t want clades that appear in less than 50% of the trees)</p></li>
+<li><p>Select the <code>Maximum clade credibility tree</code> and <code>Median heights</code> for node heights.</p></li>
+<li><p>Use the species trees as input.</p></li>
+<li><p>Visualize the resulting species tree as seen in the first practical.</p></li>
+<li><p>Do the same for each of the gene trees.</p></li>
+</ol>
+<p>The help message for treeannotator is the following:</p>
+<pre class="shinylive-r" data-engine="r"><code>#| '!! shinylive warning !!': |
+#|   shinylive does not work in self-contained HTML documents.
+#|   Please set `embed-resources: false` in your metadata.
+#| standalone: true
+#| components: [editor, viewer]
+# ```
+# Usage: treeannotator [-heights &lt;keep|median|mean|ca&gt;] [-burnin &lt;i&gt;] [-b &lt;i&gt;] [-limit &lt;r&gt;] [-target &lt;target_file_name&gt;] [-help] [-forceDiscrete] [-lowMem] [-hpd2D &lt;r&gt;] [-nohpd2D] [-noSA] &lt;input-file-name&gt; [&lt;output-file-name&gt;]
+#     -heights one of 'ca' (default), 'median', 'mean' or 'keep'
+#     -burnin the percentage of states to be considered as 'burn-in'
+#     -b the percentage of states to be considered as 'burn-in'
+#     -limit the minimum posterior probability for a node to be annotated
+#     -target specifies a user target tree to be annotated
+#     -help option to print this message
+#     -forceDiscrete forces integer traits to be treated as discrete traits.
+#     -lowMem use less memory, which is a bit slower.
+#     -hpd2D the HPD interval to be used for the bivariate traits
+#     -nohpd2D suppress calculation of HPD intervals for the bivariate traits
+#     -noSA interpret the tree set as begin from a not being from a sampled ancestor analysis, even if there are zero branch lengths in the tree set
+#
+#   Example: treeannotator test.trees out.txt
+#   Example: treeannotator -burnin 10 -heights mean test.trees out.txt
+#   Example: treeannotator -burnin 20 -target map.tree test.trees out.txt
+# ```
+
+</code></pre>
+</section>
+<section id="questions-1" class="level3">
+<h3 class="anchored" data-anchor-id="questions-1">Questions</h3>
+<ul>
+<li><p>Is the species obtained by <code>BEAST2</code> the same as the <code>PhyML</code> trees? Why?</p></li>
+<li><p>Is the species obtained by <code>BEAST2</code> the same as the <code>ASTRAL</code> tree? Why?</p></li>
+<li><p>Which gene trees are incongruent with the species tree?</p></li>
+</ul>
+<pre class="shinylive-r" data-engine="r"><code>#| '!! shinylive warning !!': |
+#|   shinylive does not work in self-contained HTML documents.
+#|   Please set `embed-resources: false` in your metadata.
+#| standalone: true
+#| components: [editor, viewer]
+
+</code></pre>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

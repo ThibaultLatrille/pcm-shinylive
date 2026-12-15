@@ -1,0 +1,83 @@
+"","family","adult_mass_g","adult_body_length_mm","dphy_invertebrate","dphy_vertebrate","dphy_plant","det_inv","det_vend","det_vfish","det_diet_breadth_n","freshwater","marine","biogeographical_realm","habitat_breadth_n"
+"Balaena mysticetus","Balaenidae",8e+07,13593.56,100,0,0,100,0,0,1,0,1,"Nearctic, Palearctic",2
+"Balaenoptera acutorostrata","Balaenopteridae",7500000,7864.655,70,30,0,70,0,30,2,0,1,"Afrotropical, Antarctic, Australasian, Indomalayan, Nearctic, Neotropical, Oceanian, Palearctic",2
+"Balaenoptera bonaerensis","Balaenopteridae",7500000,7864.655,100,0,0,100,0,0,1,0,1,"Afrotropical, Antarctic, Australasian, Neotropical, Oceanian, Palearctic",2
+"Balaenoptera borealis","Balaenopteridae",2e+07,19191.08,60,40,0,60,0,40,2,0,1,"Afrotropical, Antarctic, Australasian, Nearctic, Neotropical, Oceanian, Palearctic",2
+"Balaenoptera edeni","Balaenopteridae",2e+07,14423.085,50,50,0,50,0,50,2,0,1,"Afrotropical, Australasian, Indomalayan, Nearctic, Neotropical, Oceanian, Palearctic",2
+"Balaenoptera musculus","Balaenopteridae",1.49e+08,30490,100,0,0,100,0,0,1,0,1,"Afrotropical, Antarctic, Australasian, Indomalayan, Nearctic, Neotropical, Oceanian, Palearctic",2
+"Balaenoptera omurai","Balaenopteridae",7334036,NA,100,0,0,NA,NA,NA,NA,0,1,"Australasian, Indomalayan, Palearctic",2
+"Balaenoptera physalus","Balaenopteridae",38800000,17920.53,70,30,0,70,0,30,2,0,1,"Afrotropical, Antarctic, Australasian, Indomalayan, Nearctic, Neotropical, Oceanian, Palearctic",2
+"Berardius arnuxii","Ziphiidae",7e+06,12000,90,10,0,90,0,10,1,0,1,"Afrotropical, Antarctic, Australasian, Neotropical",1
+"Berardius bairdii","Ziphiidae",11400000,9900,90,10,0,90,0,10,1,0,1,"Nearctic, Palearctic",1
+"Caperea marginata","Neobalaenidae",4e+06,6090,100,0,0,100,0,0,1,0,1,"Afrotropical, Antarctic, Australasian, Neotropical",2
+"Cephalorhynchus commersonii","Delphinidae",68700,1800,20,80,0,20,0,80,2,0,1,"Antarctic, Neotropical",2
+"Cephalorhynchus eutropia","Delphinidae",45000,1910,20,80,0,20,0,80,2,1,1,"Neotropical",1
+"Cephalorhynchus heavisidii","Delphinidae",60000,1800,20,80,0,20,0,80,2,0,1,"Afrotropical",2
+"Cephalorhynchus hectori","Delphinidae",49999.99,1800,20,80,0,20,0,80,2,0,1,"Australasian",1
+"Delphinapterus leucas","Monodontidae",1380000,4424.915,40,60,0,40,0,60,2,0,1,"Nearctic, Palearctic",2
+"Delphinus capensis","Delphinidae",77818.345,2519.995,80,20,0,80,0,20,2,0,1,NA,NA
+"Delphinus delphis","Delphinidae",77818.345,2519.995,80,20,0,80,0,20,2,0,1,NA,2
+"Eschrichtius robustus","Eschrichtiidae",27300000,13700,90,10,0,90,0,10,1,0,1,"Indomalayan, Nearctic, Neotropical, Palearctic",2
+"Eubalaena australis","Balaenidae",2.3e+07,14150,100,0,0,100,0,0,1,0,1,"Afrotropical, Antarctic, Australasian, Neotropical",2
+"Eubalaena glacialis","Balaenidae",2.3e+07,17603.54,100,0,0,100,0,0,1,0,1,"Nearctic, Palearctic",2
+"Eubalaena japonica","Balaenidae",2.3e+07,17603.54,100,0,0,100,0,0,1,0,1,"Nearctic, Palearctic",2
+"Feresa attenuata","Delphinidae",151500,2700,10,90,0,10,0,90,1,0,1,"Afrotropical, Australasian, Indomalayan, Nearctic, Neotropical, Oceanian, Palearctic",1
+"Globicephala macrorhynchus","Delphinidae",726000,6100,90,10,0,90,0,10,1,0,1,"Afrotropical, Australasian, Indomalayan, Nearctic, Neotropical, Oceanian, Palearctic",1
+"Globicephala melas","Delphinidae",1060000,7092.875,90,10,0,90,0,10,1,0,1,"Afrotropical, Antarctic, Australasian, Nearctic, Neotropical, Oceanian, Palearctic",1
+"Grampus griseus","Delphinidae",425000,4000,50,50,0,50,0,50,2,0,1,"Afrotropical, Australasian, Indomalayan, Nearctic, Neotropical, Oceanian, Palearctic",1
+"Hyperoodon ampullatus","Ziphiidae",5350000,8778.42,80,20,0,80,0,20,2,0,1,"Nearctic, Palearctic",1
+"Hyperoodon planifrons","Ziphiidae",5440000,7899.995,80,20,0,80,0,20,2,0,1,"Afrotropical, Antarctic, Australasian, Neotropical",1
+"Inia geoffrensis","Iniidae",98500,2556.545,10,90,0,10,0,90,1,1,0,"Neotropical",1
+"Kogia breviceps","Kogiidae",424600,4000,100,0,0,100,0,0,1,0,1,"Afrotropical, Australasian, Indomalayan, Nearctic, Neotropical, Oceanian, Palearctic",1
+"Kogia sima","Kogiidae",186649.995,2429.02,100,0,0,100,0,0,1,0,1,"Afrotropical, Australasian, Indomalayan, Nearctic, Neotropical, Oceanian, Palearctic",1
+"Lagenodelphis hosei","Delphinidae",164000,2640,40,60,0,40,0,60,2,0,1,"Afrotropical, Australasian, Indomalayan, Nearctic, Neotropical, Oceanian",1
+"Lagenorhynchus acutus","Delphinidae",186517.55,2692.995,40,60,0,40,0,60,2,0,1,"Nearctic, Palearctic",2
+"Lagenorhynchus albirostris","Delphinidae",183317.43,3074.495,40,60,0,40,0,60,2,0,1,"Nearctic, Palearctic",2
+"Lagenorhynchus australis","Delphinidae",180000,3074.495,40,60,0,40,0,60,2,0,1,"Neotropical",1
+"Lagenorhynchus cruciger","Delphinidae",72400,1800,40,60,0,40,0,60,2,0,1,"Antarctic, Australasian, Neotropical",1
+"Lagenorhynchus obliquidens","Delphinidae",103000,2653.31,40,60,0,40,0,60,2,0,1,"Indomalayan, Nearctic, Neotropical, Palearctic",2
+"Lagenorhynchus obscurus","Delphinidae",80000,2020,40,60,0,40,0,60,2,0,1,"Afrotropical, Australasian, Neotropical, Oceanian",2
+"Lipotes vexillifer","Iniidae",97819.16,2100.86,0,100,0,0,0,100,1,1,0,"Palearctic",1
+"Lissodelphis borealis","Delphinidae",113000,3070,40,60,0,40,0,60,2,0,1,"Nearctic, Palearctic",2
+"Lissodelphis peronii","Delphinidae",1e+05,2400,40,60,0,40,0,60,2,0,1,"Afrotropical, Antarctic, Australasian, Neotropical, Oceanian",1
+"Megaptera novaeangliae","Balaenopteridae",3e+07,14028.105,80,20,0,80,0,20,2,0,1,"Afrotropical, Antarctic, Australasian, Indomalayan, Nearctic, Neotropical, Oceanian, Palearctic",2
+"Mesoplodon bidens","Ziphiidae",2350000,4965,80,20,0,80,0,20,2,0,1,"Nearctic, Palearctic",1
+"Mesoplodon carlhubbsi","Ziphiidae",1500000,6198.4,80,20,0,80,0,20,2,0,1,"Nearctic, Palearctic",1
+"Mesoplodon densirostris","Ziphiidae",1070000,4740,80,20,0,80,0,20,2,0,1,"Afrotropical, Australasian, Indomalayan, Nearctic, Neotropical, Oceanian, Palearctic",1
+"Mesoplodon europaeus","Ziphiidae",5600000,6705,80,20,0,80,0,20,2,0,1,"Afrotropical, Nearctic, Neotropical, Palearctic",1
+"Mesoplodon grayi","Ziphiidae",2900000,3900,80,20,0,80,0,20,2,0,1,"Afrotropical, Antarctic, Australasian, Neotropical",1
+"Mesoplodon hectori","Ziphiidae",9e+05,7000,80,20,0,80,0,20,2,0,1,"Afrotropical, Australasian, Neotropical",1
+"Mesoplodon layardii","Ziphiidae",1500000,4800,80,20,0,80,0,20,2,0,1,"Afrotropical, Antarctic, Australasian, Neotropical",1
+"Mesoplodon mirus","Ziphiidae",2100000,5189.995,80,20,0,80,0,20,2,0,1,"Afrotropical, Australasian, Nearctic, Neotropical, Palearctic",1
+"Mesoplodon peruvianus","Ziphiidae",1060000,3719.99,80,20,0,80,0,20,2,0,1,"Nearctic, Neotropical",1
+"Mesoplodon stejnegeri","Ziphiidae",1930000,5396.8,80,20,0,80,0,20,2,0,1,"Nearctic, Palearctic",NA
+"Mesoplodon traversii","Ziphiidae",2371776.4,NA,80,20,0,80,0,20,2,0,1,"Australasian, Neotropical, Oceanian",1
+"Monodon monoceros","Monodontidae",938126.44,5646.265,40,60,0,40,0,60,2,0,1,"Nearctic, Palearctic",2
+"Neophocaena asiaeorientalis","Phocoenidae",32500,1600,39,61,0,40,0,60,2,1,1,"Palearctic",5
+"Neophocaena phocaenoides","Phocoenidae",32500,1600,40,60,0,40,0,60,2,0,1,"Afrotropical, Indomalayan, Palearctic",4
+"Orcaella brevirostris","Delphinidae",189999.995,2625,40,60,0,40,0,60,2,1,1,"Indomalayan",3
+"Orcaella heinsohni","Delphinidae",227839.1,2625,39,60,1,40,0,60,2,0,1,"Australasian",1
+"Orcinus orca","Delphinidae",4300000,9226.32,25,75,0,25,50,25,3,0,1,"Afrotropical, Antarctic, Australasian, Indomalayan, Nearctic, Neotropical, Oceanian, Palearctic",2
+"Peponocephala electra","Delphinidae",206000,2800,40,60,0,40,0,60,2,0,1,"Afrotropical, Australasian, Indomalayan, Nearctic, Neotropical, Oceanian",1
+"Phocoena dioptrica","Phocoenidae",72500,2020,0,100,0,0,0,100,1,0,1,"Antarctic, Neotropical",2
+"Phocoena phocoena","Phocoenidae",52730.93,1765.035,0,100,0,0,0,100,1,0,1,"Afrotropical, Nearctic, Palearctic",1
+"Phocoena sinus","Phocoenidae",44060.715,1480,0,100,0,0,0,100,1,0,1,"Neotropical",2
+"Phocoena spinipinnis","Phocoenidae",59999.99,1500,0,100,0,0,0,100,1,0,1,"Neotropical",2
+"Phocoenoides dalli","Phocoenidae",106042.53,2163.32,10,90,0,10,0,90,1,0,1,"Nearctic, Palearctic",1
+"Physeter macrocephalus","Physeteridae",10100000,10987.69,100,0,0,100,0,0,1,0,1,"Afrotropical, Antarctic, Australasian, Indomalayan, Nearctic, Neotropical, Oceanian, Palearctic",2
+"Platanista gangetica","Platanistidae",85250,3000,50,50,0,50,0,50,2,1,0,"Indomalayan",1
+"Pontoporia blainvillei","Iniidae",40416.66,1750,40,60,0,40,0,60,2,0,1,"Neotropical",2
+"Pseudorca crassidens","Delphinidae",1360000,6100,60,40,0,60,10,30,2,0,1,"Afrotropical, Australasian, Indomalayan, Nearctic, Neotropical, Oceanian, Palearctic",2
+"Sotalia fluviatilis","Delphinidae",46666.685,1870,0,100,0,10,0,90,1,1,0,"Neotropical",1
+"Sotalia guianensis","Delphinidae",80000,NA,10,90,0,NA,NA,NA,NA,1,1,"Neotropical",3
+"Sousa chinensis","Delphinidae",279999.99,2500,40,60,0,40,0,60,2,1,1,"Afrotropical, Australasian, Indomalayan",NA
+"Stenella attenuata","Delphinidae",112500,2135,60,40,0,60,0,40,2,0,1,"Afrotropical, Australasian, Indomalayan, Nearctic, Neotropical, Oceanian, Palearctic",2
+"Stenella clymene","Delphinidae",75000,2519.995,60,40,0,60,0,40,2,0,1,"Afrotropical, Nearctic, Neotropical",1
+"Stenella coeruleoalba","Delphinidae",122950,2900.42,60,40,0,60,0,40,2,0,1,"Afrotropical, Australasian, Indomalayan, Nearctic, Neotropical, Oceanian, Palearctic",1
+"Stenella frontalis","Delphinidae",99999.995,2815,60,40,0,60,0,40,2,0,1,"Afrotropical, Nearctic, Neotropical, Palearctic",2
+"Stenella longirostris","Delphinidae",72666.665,2519.995,60,40,0,60,0,40,2,0,1,"Afrotropical, Australasian, Indomalayan, Nearctic, Neotropical, Oceanian, Palearctic",2
+"Steno bredanensis","Delphinidae",118250,2594.995,40,60,0,40,0,60,2,0,1,"Afrotropical, Australasian, Indomalayan, Nearctic, Neotropical, Oceanian, Palearctic",2
+"Tasmacetus shepherdi","Ziphiidae",5600000,7000,40,60,0,40,0,60,2,0,1,"Afrotropical, Australasian, Neotropical",1
+"Tursiops aduncus","Delphinidae",141150,3257.91,20,80,0,20,0,80,2,0,1,"Afrotropical, Australasian, Indomalayan, Palearctic",2
+"Tursiops truncatus","Delphinidae",230000,3628.955,20,80,0,20,0,80,2,0,1,"Afrotropical, Australasian, Indomalayan, Neotropical, Oceanian",2
+"Ziphius cavirostris","Ziphiidae",2950000,8500,80,20,0,80,0,20,2,0,1,"Afrotropical, Australasian, Indomalayan, Nearctic, Neotropical, Oceanian, Palearctic",1

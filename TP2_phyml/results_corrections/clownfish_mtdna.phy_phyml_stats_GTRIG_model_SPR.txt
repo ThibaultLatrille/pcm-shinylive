@@ -1,0 +1,61 @@
+
+ oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo
+                                  ---  PhyML 3.3.20200621  ---                                             
+                              http://www.atgc-montpellier.fr/phyml                                          
+                             Copyright CNRS - Universite Montpellier                                 
+ oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo
+
+. Sequence filename: 			clownfish_mtdna.phy
+. Data set: 				#1
+. Initial tree: 			BioNJ
+. Model of nucleotides substitution: 	GTR
+. Number of taxa: 			28
+. Log-likelihood: 			-74866.29293
+. Unconstrained log-likelihood: 	-75903.73211
+. Composite log-likelihood: 		-716333.11226
+. Parsimony: 				9734
+. Tree size: 				0.83584
+. Discrete gamma model: 		Yes
+  - Number of classes: 			4
+  - Gamma shape parameter: 		0.754
+  - Relative rate in class 1: 		0.08573 [freq=0.250000] 		
+  - Relative rate in class 2: 		0.38791 [freq=0.250000] 		
+  - Relative rate in class 3: 		0.94333 [freq=0.250000] 		
+  - Relative rate in class 4: 		2.58304 [freq=0.250000] 		
+. Proportion of invariant: 		0.553
+. Nucleotides frequencies:
+  - f(A)=  0.29369
+  - f(C)=  0.29239
+  - f(G)=  0.15628
+  - f(T)=  0.25764
+. GTR relative rate parameters :
+  A <-> C    2.08244
+  A <-> G   16.36467
+  A <-> T    2.17337
+  C <-> G    0.64890
+  C <-> T   12.32278
+  G <-> T    1.00000
+. Instantaneous rate matrix : 
+  [A---------C---------G---------T------]
+  -0.89037   0.14548   0.61109   0.13379  
+   0.14613  -0.92895   0.02423   0.75858  
+   1.14839   0.04533  -1.25528   0.06156  
+   0.15252   0.86090   0.03734  -1.05076  
+
+
+. Run ID:				GTRIG_model_SPR
+. Random seed:				1649405127
+. Subtree patterns aliasing:		no
+. Version:				3.3.20200621
+. Time used:				0h1m14s (74 seconds)
+
+ oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo
+ Suggested citations:
+ S. Guindon, JF. Dufayard, V. Lefort, M. Anisimova, W. Hordijk, O. Gascuel
+ "New algorithms and methods to estimate maximum-likelihood phylogenies: assessing the performance of PhyML 3.0."
+ Systematic Biology. 2010. 59(3):307-321.
+
+ S. Guindon & O. Gascuel
+ "A simple, fast, and accurate algorithm to estimate large phylogenies by maximum likelihood"
+ Systematic Biology. 2003. 52(5):696-704.
+ oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo

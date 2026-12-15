@@ -1,0 +1,96 @@
+<itsabeastystatewerein version='2.0' sample='8389999'>
+<statenode id='Tree.t:clownfish_chr02'>((((((((0:2.2427428309874404,(19:1.3003819780262247,24:1.3003819780262247)29:0.9423608529612157)43:1.4090588026101192,21:3.6518016335975596)34:1.5474379814497161,((3:2.5781960187151745,(9:2.0651382168284296,10:2.0651382168284296)28:0.5130578018867449)39:0.2470425138882022,(15:1.7683478841774545,23:1.7683478841774545)38:1.0568906484259222)31:2.374001082443899)46:1.9388234421494737,(8:4.042184454134683,26:4.042184454134683)44:3.095878603062066)45:0.4771799008628763,(((1:2.6208462419097387,14:2.6208462419097387)35:2.3720488600804632,7:4.992895101990202)41:0.77865904611195,((((((2:2.644021731851757,13:2.644021731851757)48:1.1457426857125435,(4:2.72134596886874,18:2.72134596886874)52:1.0684184486955606)49:0.825387962518155,(5:1.8298261583170554,16:1.8298261583170554)50:2.7853262217654002)51:0.20569976542806767,6:4.820852145510523)53:0.06509354014143565,11:4.885945685651959)36:0.4138356286060807,(22:2.7575374019275043,25:2.7575374019275043)32:2.542243912330535)40:0.4717728338441125)42:1.8436888099574738)33:0.7971508175423319,12:8.412393775601958)30:2.35440314494482,27:10.766796920546778)47:0.72750039127415,(17:2.561954246477227,20:2.561954246477227)37:8.932343065343701)54:0.0</statenode>
+<statenode id='freqParameter.s:clownfish_chr02'>freqParameter.s:clownfish_chr02[4 1] (0.0,1.0): 0.2696241353081825 0.24292604837609424 0.26615081398884666 0.22129900232687738 </statenode>
+<statenode id='rateAC.s:clownfish_chr02'>rateAC.s:clownfish_chr02[1 1] (0.0,Infinity): 0.23988703883187407 </statenode>
+<statenode id='rateAG.s:clownfish_chr02'>rateAG.s:clownfish_chr02[1 1] (0.0,Infinity): 0.8756950045435593 </statenode>
+<statenode id='rateAT.s:clownfish_chr02'>rateAT.s:clownfish_chr02[1 1] (0.0,Infinity): 0.2941298432776372 </statenode>
+<statenode id='rateCG.s:clownfish_chr02'>rateCG.s:clownfish_chr02[1 1] (0.0,Infinity): 0.2040512863956165 </statenode>
+<statenode id='rateGT.s:clownfish_chr02'>rateGT.s:clownfish_chr02[1 1] (0.0,Infinity): 0.2309349992544972 </statenode>
+<statenode id='proportionInvariant.s:clownfish_chr02'>proportionInvariant.s:clownfish_chr02[1 1] (0.0,1.0): 0.7757928566769129 </statenode>
+<statenode id='gammaShape.s:clownfish_chr02'>gammaShape.s:clownfish_chr02[1 1] (0.001,1000.0): 0.6528323494230717 </statenode>
+<statenode id='gammaShape.s:clownfish_chr08'>gammaShape.s:clownfish_chr08[1 1] (0.001,1000.0): 0.7094433595020679 </statenode>
+<statenode id='freqParameter.s:clownfish_chr08'>freqParameter.s:clownfish_chr08[4 1] (0.0,1.0): 0.27026811494740893 0.22747735046998083 0.23504806702621525 0.2672064675563953 </statenode>
+<statenode id='rateAG.s:clownfish_chr08'>rateAG.s:clownfish_chr08[1 1] (0.0,Infinity): 1.0397295436836815 </statenode>
+<statenode id='rateGT.s:clownfish_chr08'>rateGT.s:clownfish_chr08[1 1] (0.0,Infinity): 0.3743333229907344 </statenode>
+<statenode id='rateAT.s:clownfish_chr08'>rateAT.s:clownfish_chr08[1 1] (0.0,Infinity): 0.26422566364957706 </statenode>
+<statenode id='rateCG.s:clownfish_chr08'>rateCG.s:clownfish_chr08[1 1] (0.0,Infinity): 0.3613579909793325 </statenode>
+<statenode id='proportionInvariant.s:clownfish_chr08'>proportionInvariant.s:clownfish_chr08[1 1] (0.0,1.0): 0.7843996450030793 </statenode>
+<statenode id='rateAC.s:clownfish_chr08'>rateAC.s:clownfish_chr08[1 1] (0.0,Infinity): 0.32585314287155304 </statenode>
+<statenode id='gammaShape.s:clownfish_chr10'>gammaShape.s:clownfish_chr10[1 1] (0.001,1000.0): 0.5811565778004862 </statenode>
+<statenode id='freqParameter.s:clownfish_chr10'>freqParameter.s:clownfish_chr10[4 1] (0.0,1.0): 0.233594182540336 0.25503425557610404 0.27024131322777406 0.24113024865578653 </statenode>
+<statenode id='rateAG.s:clownfish_chr10'>rateAG.s:clownfish_chr10[1 1] (0.0,Infinity): 1.179546394656252 </statenode>
+<statenode id='rateGT.s:clownfish_chr10'>rateGT.s:clownfish_chr10[1 1] (0.0,Infinity): 0.3233271430614122 </statenode>
+<statenode id='rateAT.s:clownfish_chr10'>rateAT.s:clownfish_chr10[1 1] (0.0,Infinity): 0.3855322616269391 </statenode>
+<statenode id='rateCG.s:clownfish_chr10'>rateCG.s:clownfish_chr10[1 1] (0.0,Infinity): 0.24840032111286478 </statenode>
+<statenode id='proportionInvariant.s:clownfish_chr10'>proportionInvariant.s:clownfish_chr10[1 1] (0.0,1.0): 0.7858348100314534 </statenode>
+<statenode id='rateAC.s:clownfish_chr10'>rateAC.s:clownfish_chr10[1 1] (0.0,Infinity): 0.2527345260213638 </statenode>
+<statenode id='gammaShape.s:clownfish_chr22'>gammaShape.s:clownfish_chr22[1 1] (0.001,1000.0): 1.0248201814380071 </statenode>
+<statenode id='freqParameter.s:clownfish_chr22'>freqParameter.s:clownfish_chr22[4 1] (0.0,1.0): 0.21351535845429187 0.2785393628630677 0.26348690371334604 0.24445837496929498 </statenode>
+<statenode id='rateAG.s:clownfish_chr22'>rateAG.s:clownfish_chr22[1 1] (0.0,Infinity): 1.2590562633672 </statenode>
+<statenode id='rateGT.s:clownfish_chr22'>rateGT.s:clownfish_chr22[1 1] (0.0,Infinity): 0.2570279374897552 </statenode>
+<statenode id='rateAT.s:clownfish_chr22'>rateAT.s:clownfish_chr22[1 1] (0.0,Infinity): 0.14892697627912335 </statenode>
+<statenode id='rateCG.s:clownfish_chr22'>rateCG.s:clownfish_chr22[1 1] (0.0,Infinity): 0.2170255838155657 </statenode>
+<statenode id='proportionInvariant.s:clownfish_chr22'>proportionInvariant.s:clownfish_chr22[1 1] (0.0,1.0): 0.7956117195130881 </statenode>
+<statenode id='rateAC.s:clownfish_chr22'>rateAC.s:clownfish_chr22[1 1] (0.0,Infinity): 0.23584980052622695 </statenode>
+<statenode id='mutationRate.s:clownfish_chr02'>mutationRate.s:clownfish_chr02[1 1] (0.0,Infinity): 1.307083331404008 </statenode>
+<statenode id='mutationRate.s:clownfish_chr08'>mutationRate.s:clownfish_chr08[1 1] (0.0,Infinity): 1.1199456413786513 </statenode>
+<statenode id='mutationRate.s:clownfish_chr10'>mutationRate.s:clownfish_chr10[1 1] (0.0,Infinity): 0.9949398491332362 </statenode>
+<statenode id='mutationRate.s:clownfish_chr22'>mutationRate.s:clownfish_chr22[1 1] (0.0,Infinity): 0.5780311780841251 </statenode>
+<statenode id='ucldMean.c:clownfish_chr02'>ucldMean.c:clownfish_chr02[1 1] (-Infinity,Infinity): 0.0015904957956015793 </statenode>
+<statenode id='ucldStdev.c:clownfish_chr02'>ucldStdev.c:clownfish_chr02[1 1] (0.0,Infinity): 0.320326185570408 </statenode>
+<statenode id='rateCategories.c:clownfish_chr02'>rateCategories.c:clownfish_chr02[54 1] (0,53): 16 23 32 35 34 41 32 19 11 29 3 18 16 25 15 46 45 47 12 49 35 25 2 38 40 34 9 30 26 22 26 12 37 50 41 12 34 13 43 32 20 12 28 53 24 7 1 2 20 44 36 24 52 3 </statenode>
+<statenode id='BDBirthRate.t:clownfish_chr02'>BDBirthRate.t:clownfish_chr02[1 1] (0.0,10000.0): 0.20320268786909962 </statenode>
+<statenode id='BDDeathRate.t:clownfish_chr02'>BDDeathRate.t:clownfish_chr02[1 1] (0.0,1.0): 0.048042225300153375 </statenode>
+</itsabeastystatewerein>
+<!--
+{"operators":[
+{"id":"FrequenciesExchanger.s:clownfish_chr02","p":0.018359139055979024,"accept":1718,"reject":5414,"acceptFC":1699,"rejectFC":5399,"rejectIv":0,"rejectOp":0},
+{"id":"RateACScaler.s:clownfish_chr02","p":0.6088955991160203,"accept":1317,"reject":5541,"acceptFC":1311,"rejectFC":5523,"rejectIv":0,"rejectOp":0},
+{"id":"RateAGScaler.s:clownfish_chr02","p":0.62349750552619,"accept":920,"reject":6192,"acceptFC":912,"rejectFC":6169,"rejectIv":0,"rejectOp":0},
+{"id":"RateATScaler.s:clownfish_chr02","p":0.6402907488270427,"accept":1586,"reject":5295,"acceptFC":1583,"rejectFC":5278,"rejectIv":0,"rejectOp":0},
+{"id":"RateCGScaler.s:clownfish_chr02","p":0.6151061918912966,"accept":1452,"reject":5463,"acceptFC":1444,"rejectFC":5442,"rejectIv":0,"rejectOp":0},
+{"id":"RateGTScaler.s:clownfish_chr02","p":0.5386317952071118,"accept":1150,"reject":5879,"acceptFC":1146,"rejectFC":5856,"rejectIv":0,"rejectOp":0},
+{"id":"proportionInvariantScaler.s:clownfish_chr02","p":0.7364528867925949,"accept":256,"reject":6895,"acceptFC":250,"rejectFC":6872,"rejectIv":1225,"rejectOp":1225},
+{"id":"gammaShapeScaler.s:clownfish_chr02","p":0.63291315862943,"accept":1363,"reject":5589,"acceptFC":1357,"rejectFC":5571,"rejectIv":0,"rejectOp":0},
+{"id":"FrequenciesExchanger.s:clownfish_chr08","p":0.018011448705342326,"accept":1703,"reject":5197,"acceptFC":1690,"rejectFC":5177,"rejectIv":0,"rejectOp":0},
+{"id":"proportionInvariantScaler.s:clownfish_chr08","p":0.7905076877962984,"accept":311,"reject":6619,"acceptFC":306,"rejectFC":6595,"rejectIv":521,"rejectOp":521},
+{"id":"RateACScaler.s:clownfish_chr08","p":0.590696230326625,"accept":1256,"reject":5732,"acceptFC":1251,"rejectFC":5711,"rejectIv":0,"rejectOp":0},
+{"id":"RateGTScaler.s:clownfish_chr08","p":0.6335891373779805,"accept":1570,"reject":5460,"acceptFC":1563,"rejectFC":5440,"rejectIv":0,"rejectOp":0},
+{"id":"RateAGScaler.s:clownfish_chr08","p":0.6398946609666674,"accept":1119,"reject":5889,"acceptFC":1111,"rejectFC":5871,"rejectIv":0,"rejectOp":0},
+{"id":"RateCGScaler.s:clownfish_chr08","p":0.5546015548646152,"accept":1199,"reject":5816,"acceptFC":1195,"rejectFC":5794,"rejectIv":0,"rejectOp":0},
+{"id":"RateATScaler.s:clownfish_chr08","p":0.5703702941403875,"accept":1276,"reject":5634,"acceptFC":1269,"rejectFC":5616,"rejectIv":0,"rejectOp":0},
+{"id":"gammaShapeScaler.s:clownfish_chr08","p":0.610834536909102,"accept":1388,"reject":5570,"acceptFC":1384,"rejectFC":5551,"rejectIv":0,"rejectOp":0},
+{"id":"FrequenciesExchanger.s:clownfish_chr10","p":0.017733371805887046,"accept":1689,"reject":5206,"acceptFC":1681,"rejectFC":5189,"rejectIv":0,"rejectOp":0},
+{"id":"proportionInvariantScaler.s:clownfish_chr10","p":0.6796415421187468,"accept":167,"reject":6799,"acceptFC":164,"rejectFC":6783,"rejectIv":2394,"rejectOp":2394},
+{"id":"RateACScaler.s:clownfish_chr10","p":0.6143319947722369,"accept":1775,"reject":5252,"acceptFC":1768,"rejectFC":5231,"rejectIv":0,"rejectOp":0},
+{"id":"RateGTScaler.s:clownfish_chr10","p":0.5999748703189025,"accept":1516,"reject":5622,"acceptFC":1511,"rejectFC":5605,"rejectIv":0,"rejectOp":0},
+{"id":"RateAGScaler.s:clownfish_chr10","p":0.5568812500428878,"accept":854,"reject":6141,"acceptFC":845,"rejectFC":6120,"rejectIv":0,"rejectOp":0},
+{"id":"RateCGScaler.s:clownfish_chr10","p":0.5200676382794903,"accept":1108,"reject":5842,"acceptFC":1102,"rejectFC":5822,"rejectIv":0,"rejectOp":0},
+{"id":"RateATScaler.s:clownfish_chr10","p":0.5592907486088543,"accept":1353,"reject":5542,"acceptFC":1347,"rejectFC":5527,"rejectIv":0,"rejectOp":0},
+{"id":"gammaShapeScaler.s:clownfish_chr10","p":0.5630654260052844,"accept":1208,"reject":5842,"acceptFC":1201,"rejectFC":5819,"rejectIv":0,"rejectOp":0},
+{"id":"FrequenciesExchanger.s:clownfish_chr22","p":0.018505692419147214,"accept":1751,"reject":5251,"acceptFC":1743,"rejectFC":5238,"rejectIv":0,"rejectOp":0},
+{"id":"proportionInvariantScaler.s:clownfish_chr22","p":0.7857685531248026,"accept":456,"reject":6749,"acceptFC":450,"rejectFC":6725,"rejectIv":665,"rejectOp":665},
+{"id":"RateACScaler.s:clownfish_chr22","p":0.5157474745306065,"accept":1580,"reject":5476,"acceptFC":1574,"rejectFC":5457,"rejectIv":0,"rejectOp":0},
+{"id":"RateGTScaler.s:clownfish_chr22","p":0.5282404228068689,"accept":1506,"reject":5427,"acceptFC":1495,"rejectFC":5414,"rejectIv":0,"rejectOp":0},
+{"id":"RateAGScaler.s:clownfish_chr22","p":0.6387743528960294,"accept":1390,"reject":5688,"acceptFC":1381,"rejectFC":5664,"rejectIv":0,"rejectOp":0},
+{"id":"RateCGScaler.s:clownfish_chr22","p":0.5301325424773815,"accept":1474,"reject":5643,"acceptFC":1469,"rejectFC":5628,"rejectIv":0,"rejectOp":0},
+{"id":"RateATScaler.s:clownfish_chr22","p":0.4537880891072822,"accept":1547,"reject":5395,"acceptFC":1541,"rejectFC":5377,"rejectIv":0,"rejectOp":0},
+{"id":"gammaShapeScaler.s:clownfish_chr22","p":0.5175807669357199,"accept":1742,"reject":5271,"acceptFC":1733,"rejectFC":5253,"rejectIv":0,"rejectOp":0},
+{"id":"FixMeanMutationRatesOperator","p":0.16913699952702627,"accept":25025,"reject":114375,"acceptFC":24993,"rejectFC":113905,"rejectIv":34,"rejectOp":34},
+{"id":"ucldMeanScaler.c:clownfish_chr02","p":0.8255779165621986,"accept":7953,"reject":61441,"acceptFC":7947,"rejectFC":61200,"rejectIv":0,"rejectOp":0},
+{"id":"ucldStdevScaler.c:clownfish_chr02","p":0.7486504864875722,"accept":52969,"reject":155959,"acceptFC":52926,"rejectFC":155260,"rejectIv":0,"rejectOp":0},
+{"id":"CategoriesRandomWalk.c:clownfish_chr02","p":"NaN","accept":408389,"reject":289504,"acceptFC":407138,"rejectFC":288265,"rejectIv":242707,"rejectOp":242707},
+{"id":"CategoriesSwapOperator.c:clownfish_chr02","p":"NaN","accept":144980,"reject":551407,"acceptFC":144618,"rejectFC":549247,"rejectIv":0,"rejectOp":0},
+{"id":"CategoriesUniform.c:clownfish_chr02","p":"NaN","accept":221983,"reject":476662,"acceptFC":221491,"rejectFC":474668,"rejectIv":0,"rejectOp":0},
+{"id":"relaxedUpDownOperator.c:clownfish_chr02","p":0.46867644461182806,"accept":53387,"reject":155859,"acceptFC":52964,"rejectFC":155542,"rejectIv":0,"rejectOp":0},
+{"id":"BirthDeathTreeScaler.t:clownfish_chr02","p":0.8553390728093329,"accept":29652,"reject":178746,"acceptFC":29611,"rejectFC":177994,"rejectIv":0,"rejectOp":0},
+{"id":"BirthDeathTreeRootScaler.t:clownfish_chr02","p":0.7892227687282906,"accept":18432,"reject":191498,"acceptFC":18412,"rejectFC":190736,"rejectIv":62883,"rejectOp":62883},
+{"id":"BirthDeathUniformOperator.t:clownfish_chr02","p":"NaN","accept":239691,"reject":1854359,"acceptFC":238701,"rejectFC":1847765,"rejectIv":0,"rejectOp":0},
+{"id":"BirthDeathSubtreeSlide.t:clownfish_chr02","p":0.5366816027600914,"accept":203892,"reject":843622,"acceptFC":203479,"rejectFC":840238,"rejectIv":85297,"rejectOp":45610},
+{"id":"BirthDeathNarrow.t:clownfish_chr02","p":"NaN","accept":8298,"reject":1039308,"acceptFC":8221,"rejectFC":1035473,"rejectIv":61292,"rejectOp":0},
+{"id":"BirthDeathWide.t:clownfish_chr02","p":"NaN","accept":53,"reject":209489,"acceptFC":48,"rejectFC":208686,"rejectIv":146834,"rejectOp":106876},
+{"id":"BirthDeathWilsonBalding.t:clownfish_chr02","p":"NaN","accept":30,"reject":209688,"acceptFC":21,"rejectFC":208867,"rejectIv":91472,"rejectOp":28839},
+{"id":"BirthRateScaler.t:clownfish_chr02","p":0.3595089402158224,"accept":57100,"reject":152526,"acceptFC":56543,"rejectFC":152301,"rejectIv":0,"rejectOp":0},
+{"id":"DeathRateScaler.t:clownfish_chr02","p":0.14589362834104794,"accept":56217,"reject":153475,"acceptFC":55567,"rejectFC":153347,"rejectIv":36923,"rejectOp":36923}
+]}
+-->

@@ -1,0 +1,183 @@
+#NEXUS
+[R-package APE, Tue Mar 14 13:52:36 2023]
+
+BEGIN TAXA;
+	DIMENSIONS NTAX = 85;
+	TAXLABELS
+		Physeter_macrocephalus
+		Kogia_sima
+		Kogia_breviceps
+		Platanista_gangetica
+		Lipotes_vexillifer
+		Pontoporia_blainvillei
+		Inia_geoffrensis
+		Inia_araguaiaensis
+		Inia_boliviensis
+		Phocoena_spinipinnis
+		Phocoena_dioptrica
+		Phocoena_sinus
+		Phocoenoides_dalli
+		Phocoena_phocoena
+		Neophocaena_phocaenoides
+		Neophocaena_asiaeorientalis
+		Monodon_monoceros
+		Delphinapterus_leucas
+		Lagenorhynchus_acutus
+		Orcinus_orca
+		Orcaella_heinsohni
+		Orcaella_brevirostris
+		Grampus_griseus
+		Pseudorca_crassidens
+		Peponocephala_electra
+		Feresa_attenuata
+		Globicephala_melas
+		Globicephala_macrorhynchus
+		Steno_bredanensis
+		Sotalia_guianensis
+		Sotalia_fluviatilis
+		Tursiops_truncatus
+		Stenella_attenuata
+		Stenella_longirostris
+		Sousa_chinensis
+		Delphinus_delphis
+		Delphinus_capensis
+		Stenella_frontalis
+		Tursiops_aduncus
+		Stenella_coeruleoalba
+		Stenella_clymene
+		Tursiops_australis
+		Lagenodelphis_hosei
+		Lagenorhynchus_obscurus
+		Lagenorhynchus_obliquidens
+		Lagenorhynchus_cruciger
+		Lagenorhynchus_australis
+		Cephalorhynchus_hectori
+		Cephalorhynchus_eutropia
+		Cephalorhynchus_commersonii
+		Cephalorhynchus_heavisidii
+		Lagenorhynchus_albirostris
+		Berardius_bairdii
+		Berardius_arnuxii
+		Tasmacetus_shepherdi
+		Ziphius_cavirostris
+		Mesoplodon_stejnegeri
+		Hyperoodon_planifrons
+		Hyperoodon_ampullatus
+		Mesoplodon_grayi
+		Mesoplodon_densirostris
+		Mesoplodon_europaeus
+		Mesoplodon_layardii
+		Mesoplodon_hectori
+		Mesoplodon_carlhubbsi
+		Mesoplodon_mirus
+		Mesoplodon_traversii
+		Mesoplodon_bidens
+		Caperea_marginata
+		Eschrichtius_robustus
+		Megaptera_novaeangliae
+		Balaenoptera_acutorostrata
+		Eubalaena_glacialis
+		Eubalaena_australis
+		Eubalaena_japonica
+		Mesoplodon_peruvianus
+		Lissodelphis_peronii
+		Lissodelphis_borealis
+		Balaenoptera_physalus
+		Balaenoptera_musculus
+		Balaenoptera_omurai
+		Balaenoptera_edeni
+		Balaenoptera_borealis
+		Balaenoptera_bonaerensis
+		Balaena_mysticetus
+	;
+END;
+BEGIN TREES;
+	TRANSLATE
+		1	Physeter_macrocephalus,
+		2	Kogia_sima,
+		3	Kogia_breviceps,
+		4	Platanista_gangetica,
+		5	Lipotes_vexillifer,
+		6	Pontoporia_blainvillei,
+		7	Inia_geoffrensis,
+		8	Inia_araguaiaensis,
+		9	Inia_boliviensis,
+		10	Phocoena_spinipinnis,
+		11	Phocoena_dioptrica,
+		12	Phocoena_sinus,
+		13	Phocoenoides_dalli,
+		14	Phocoena_phocoena,
+		15	Neophocaena_phocaenoides,
+		16	Neophocaena_asiaeorientalis,
+		17	Monodon_monoceros,
+		18	Delphinapterus_leucas,
+		19	Lagenorhynchus_acutus,
+		20	Orcinus_orca,
+		21	Orcaella_heinsohni,
+		22	Orcaella_brevirostris,
+		23	Grampus_griseus,
+		24	Pseudorca_crassidens,
+		25	Peponocephala_electra,
+		26	Feresa_attenuata,
+		27	Globicephala_melas,
+		28	Globicephala_macrorhynchus,
+		29	Steno_bredanensis,
+		30	Sotalia_guianensis,
+		31	Sotalia_fluviatilis,
+		32	Tursiops_truncatus,
+		33	Stenella_attenuata,
+		34	Stenella_longirostris,
+		35	Sousa_chinensis,
+		36	Delphinus_delphis,
+		37	Delphinus_capensis,
+		38	Stenella_frontalis,
+		39	Tursiops_aduncus,
+		40	Stenella_coeruleoalba,
+		41	Stenella_clymene,
+		42	Tursiops_australis,
+		43	Lagenodelphis_hosei,
+		44	Lagenorhynchus_obscurus,
+		45	Lagenorhynchus_obliquidens,
+		46	Lagenorhynchus_cruciger,
+		47	Lagenorhynchus_australis,
+		48	Cephalorhynchus_hectori,
+		49	Cephalorhynchus_eutropia,
+		50	Cephalorhynchus_commersonii,
+		51	Cephalorhynchus_heavisidii,
+		52	Lagenorhynchus_albirostris,
+		53	Berardius_bairdii,
+		54	Berardius_arnuxii,
+		55	Tasmacetus_shepherdi,
+		56	Ziphius_cavirostris,
+		57	Mesoplodon_stejnegeri,
+		58	Hyperoodon_planifrons,
+		59	Hyperoodon_ampullatus,
+		60	Mesoplodon_grayi,
+		61	Mesoplodon_densirostris,
+		62	Mesoplodon_europaeus,
+		63	Mesoplodon_layardii,
+		64	Mesoplodon_hectori,
+		65	Mesoplodon_carlhubbsi,
+		66	Mesoplodon_mirus,
+		67	Mesoplodon_traversii,
+		68	Mesoplodon_bidens,
+		69	Caperea_marginata,
+		70	Eschrichtius_robustus,
+		71	Megaptera_novaeangliae,
+		72	Balaenoptera_acutorostrata,
+		73	Eubalaena_glacialis,
+		74	Eubalaena_australis,
+		75	Eubalaena_japonica,
+		76	Mesoplodon_peruvianus,
+		77	Lissodelphis_peronii,
+		78	Lissodelphis_borealis,
+		79	Balaenoptera_physalus,
+		80	Balaenoptera_musculus,
+		81	Balaenoptera_omurai,
+		82	Balaenoptera_edeni,
+		83	Balaenoptera_borealis,
+		84	Balaenoptera_bonaerensis,
+		85	Balaena_mysticetus
+	;
+	TREE * UNTITLED = [&R] (((1:8.406922149,(2:3.542511135,3:3.542511135):4.864414084):4.1304094,(4:11.8934421,(((5:7.973518544,(6:6.75518824,(9:1.449885307,(8:1.203851994,7:1.203851994):0.2460332819):5.30530324):1.218330611):1.677975403,(((((12:1.158774421,11:1.158774421):0.377589884,10:1.536364305):0.84556335,((15:0.2018114809,16:0.2018114809):1.885078014,(14:1.085112664,13:1.085112664):1.0017768):0.2950379144):4.171960658,(17:1.990202422,18:1.990202422):4.563684049):1.083842454,((52:3.402729669,19:3.402729669):0.3999740778,((((23:2.001319602,(24:1.615174451,(25:1.241009253,(26:0.8623450476,(27:0.3661579916,28:0.3661579916):0.496187056):0.378664205):0.3741651982):0.3861451509):0.5335316064,(21:1.10546489,22:1.10546489):1.429386318):0.75532254,(((29:1.331247299,(30:0.66245319,31:0.66245319):0.6687938021):1.575806222,((((34:1.168900794,(((38:0.4770946012,((36:0.2131979933,37:0.2131979933):0.2512782341,39:0.4644763195):0.01261841991):0.2630524416,(40:0.4184017984,41:0.4184017984):0.3217451523):0.1614422825,35:0.9015892332):0.2673114072):0.198139692,(42:0.7017283864,43:0.7017283864):0.6653120075):0.1512054685,33:1.518246077):0.6174216721,32:2.135667442):0.771385772):0.2739118337,(77:1.495553619,(((46:0.5804461796,47:0.5804461796):0.3753500523,(((49:0.1140776859,50:0.1140776859):0.3994840474,48:0.5135616412):0.1845811415,51:0.6981428134):0.2576534492):0.1186736855,(44:0.697988681,45:0.697988681):0.376481482):0.4210834558):1.685411521):0.1092084851):0.2006542294,20:3.49082767):0.3118769971):3.835024872):2.013765943):2.019586742,(55:7.340771449,(((56:0.4437648609,57:0.4437648609):5.624995853,((58:1.509160251,59:1.509160251):4.102736194,((62:4.555664254,(60:2.682730457,61:2.682730457):1.872932262):0.8273124825,(((67:2.676501913,68:2.676501913):1.509410793,((63:0.8556857315,66:0.8556857315):1.844896446,64:2.700582177):1.485330529):0.711726111,65:4.897638511):0.4853363838):0.2289207525):0.456864576):1.107530939,(53:1.066631519,54:1.066631519):6.109659213):0.1644812997):4.330308626):0.2223589512):0.6438931366):1.488592486,((69:7.151529461,(72:4.589696187,(71:3.364012358,70:3.364012358):1.225685058):2.561832353):0.936156945,((73:0.4973043621,74:0.4973043621):4.247982912,(75:3.660489936,(((76:1.888935314,78:1.888935314):1.264545755,((79:2.193180918,(80:1.454032757,(81:1.41944693,(82:0.5319009352,83:0.5319009352):0.8875463018):0.03458558127):0.7391481608):0.4131124795,84:2.60629309):0.5471879788):0.2692628088,85:3.422742312):0.2377463036):1.084797645):3.342396983):5.938240698);
+END;

@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>PCM TP2 — student – PCM — Phylogenetic Comparative Methods (browser edition)</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-445b8638c3d06994fee0907d791121c4.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<meta name="shinylive:serviceworker_dir" content=".">
+<script src="site_libs/quarto-contrib/shinylive-0.11.1/shinylive/load-shinylive-sw.js" type="module"></script>
+<script src="site_libs/quarto-contrib/shinylive-0.11.1/shinylive/run-python-blocks.js" type="module"></script>
+<link href="site_libs/quarto-contrib/shinylive-0.11.1/shinylive/shinylive.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/shinylive-quarto-css/shinylive-quarto.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-fixed fullcontent quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">PCM — Phylogenetic Comparative Methods (browser edition)</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html"> 
+<span class="menu-text">PCM — Phylogenetic Comparative Methods</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./tp1.html"> 
+<span class="menu-text">PCM TP1 — student</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="./tp2.html" aria-current="page"> 
+<span class="menu-text">PCM TP2 — student</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./tp3.html"> 
+<span class="menu-text">PCM TP3 — student</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./tp4.html"> 
+<span class="menu-text">PCM TP4 — student</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./tp5.html"> 
+<span class="menu-text">PCM TP5 — student</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-corrections" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Corrections</span>
+    </a>
+    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-corrections">    
+        <li>
+    <a class="dropdown-item" href="./tp1-correction.html">
+ <span class="dropdown-text">PCM TP1 — correction</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./tp2-correction.html">
+ <span class="dropdown-text">PCM TP2 — correction</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./tp3-correction.html">
+ <span class="dropdown-text">PCM TP3 — correction</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./tp4-correction.html">
+ <span class="dropdown-text">PCM TP4 — correction</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./tp5-correction.html">
+ <span class="dropdown-text">PCM TP5 — correction</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">PCM TP2 — student</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<blockquote class="blockquote">
+<p><strong>Note:</strong> this TP calls the external <code>phyml</code> binary via <code>system()</code>, which does not exist in a browser — those steps will fail in Shinylive. Run them locally in R/RStudio. The rest of the code runs in the browser.</p>
+</blockquote>
+<pre class="shinylive-r" data-engine="r"><code>#| '!! shinylive warning !!': |
+#|   shinylive does not work in self-contained HTML documents.
+#|   Please set `embed-resources: false` in your metadata.
+#| standalone: true
+#| components: [editor, viewer]
+webr::install.packages(c("ape", "phangorn", "phytools"))
+library(ape)
+library(phangorn)
+library(phytools)
+# **Execute this cell before any work:**
+
+options(repr.plot.width=16, repr.plot.height=8)
+setwd("TP2_phyml/")
+
+# exec_shell is a function that will be used to execute a shell command
+exec_shell &lt;- function(shell_command){cat(system(shell_command, intern=TRUE), sep='\n')}
+
+library(ape)
+library(phangorn)
+library(phytools)
+# # Constructing trees from DNA alignments
+#
+# Clownfish (*Amphiprion*) represent a unique group of 28 species (plus two known hybrids) that form a mutualistic relationship with sea anemones. This mutualism is hypothesized to have played a significant role in their adaptive radiation (Litsios et al., 2012 https://link.springer.com/article/10.1186/1471-2148-12-212). Phylogenetic studies of clownfish provide critical insights into evolutionary processes, including ancestral hybridization within the clade (Schmid et al., 2022 https://www.biorxiv.org/content/10.1101/2022.07.08.499304v1.full).
+#
+# To explore these evolutionary dynamics, we must first construct a robust phylogenetic tree of clownfish.  Discrepancies can arise between phylogenies inferred from mitochondrial versus nuclear genomes (or from different regions of the nuclear genome), and from these inconsistencies, we can gain insights into possible evolutionary processes, such as potential hybridization events. For example, *Premnas biaculeatus* is frequently found as basal to the group, yet in some reconstructions, it appears outside of the *Amphiprion* clade entirely. In this practical, we will investigate these discordances by constructing phylogenetic trees from nuclear and mitochondrial DNA.
+#
+# ## Objectives
+#
+# In this practical, we will construct maximum-likelihood phylogenies using PhyML:
+#
+# First, we will start with the:
+# - the full mitochondrial genome of clownfish
+#
+# Then the nuclear DNA:
+# - two 15 kb regions from the nuclear genome (chromosomes 2 and 22)
+#
+# Lastly, we will concatenate everything: 
+# - a fully concatenated DNA region 
+#
+# Then we can look at some other settings like bootstrapping and searching for the optimal tree. 
+#
+# By comparing these trees, we will assess differences in phylogenetic signals.
+#
+#
+# ## I. Constructing maximum-likelihood trees with PhyML
+#
+# Let's start with a quick overview of how PhyML
+# works. The program uses a heuristic search to move away from a starting
+# tree. A standard pipeline using PhyML would do the following: 
+#
+# -   start from a Neighbor-Joining tree
+#
+# -   make Nearest-Neighbor-Interchange (NNI) or Subtree-Pruning-and-Regrafting (SPR), or both, keeping all model parameters and
+#     branch lengths the same
+#
+# -   keep the topology and model parameters the same, but update local
+#     branch lengths only
+#
+# -   keep the topology and branch lengths the same, but update model
+#     parameters
+#
+# -   do this until you do not improve the likelihood of the tree anymore
+#
+# It starts from a Neighbor-Joining tree, which gives a good approximation
+# of the true phylogeny as starting point of the heuristic search. PhyML
+# uses a very quick way of calculating the likelihood, but can represent a
+# dangerous shortcut when the data is not informative enough.
+#
+# ### Running PhyML
+#
+# During this practical, we will use data sets of clownfishes based on the full mitochondrial genome, two DNA regions of length of 15 Kb from the nuclear genome (chromosomes
+# 2 and 22), and a fully concatenated DNA region. You can find the data on the course web site (see below).
+#
+#
+#
+# PhyML reads files that are in the extended phylip format (see document
+# on file format on the course web page). You can transform a fasta file
+# into this format using R (libraries: ape -- read.dna and write.dna;
+# seqinr -- read.alignment). Here's an example:
+
+dna&lt;-read.dna(file="data/clownfish_chr02.fasta", format="fasta")
+nbSites&lt;-dim(dna)[2]
+write.dna(dna, file="results/clownfish_chr02.phy", format="sequential", nbcol=nbSites, colsep="")
+# ### First, we will start with the mitochondrial DNA
+
+# **Q. Convert the mtDNA file 'data/clownfish\_mtdna.fasta' into a file 'results/clownfish\_mtdna.phy' in phylib format:**
+
+
+# PhyML is a simple, fast, and accurate algorithm to estimate large phylogenies by maximum likelihood
+#
+# All the options below are optional (except '-i').
+#
+# Command options:
+#
+#         -i (or --input) seq_file_name
+#                 seq_file_name is the name of the nucleotide or amino-acid sequence file in PHYLIP format.
+#
+#         -b (or --bootstrap) int
+#                 int &gt;  0: int is the number of bootstrap replicates.
+#                 int =  0: neither approximate likelihood ratio test nor bootstrap values are computed.
+#                 int = -1: approximate likelihood ratio test returning aLRT statistics.
+#                 int = -2: approximate likelihood ratio test returning Chi2-based parametric branch supports.
+#                 int = -4: SH-like branch supports alone.
+#                 int = -5: (default) approximate Bayes branch supports.
+#
+#         -m (or --model) model
+#                 model : substitution model name.
+#                 - Nucleotide-based models : HKY85 (default) | JC69 | K80 | F81 | F84 
+#                  TN93 | GTR | custom (*)
+#                 (*) : for the custom option, a string of six digits identifies the model. For instance, 000000
+#                  corresponds to F81 (or JC69 provided the distribution of nucleotide frequencies is uniform).
+#                  012345 corresponds to GTR. This option can be used for encoding any model that is a nested within GTR.
+#
+#         -v (or --pinv) prop invar
+#                 prop invar: proportion of invariable sites. Can be a fixed value in the [0,1] range
+#                 or type e to get the maximum likelihood estimate.
+#
+#         -c (or --nclasses) nb_subst_cat
+#                 nb_subst_cat : number of relative substitution rate categories. Default : nb_subst_cat=4.
+#                 Must be a positive integer.
+#
+#         -a (or --alpha) gamma
+#                 gamma : distribution of the gamma distribution shape parameter.
+#                 Can be a fixed positive value or e to get the maximum likelihood estimate.
+#
+#         -s (or --search) move
+#                 Tree topology search operation option.
+#                 Can be either NNI (default, fast) or SPR (a bit slower than NNI) or BEST (best of NNI and SPR search).
+#
+#         -o params
+#                 This option focuses on specific parameter optimisation.
+#                 params=tlr : tree topology (t), branch length (l) and rate parameters (r) are optimised.
+#                 params=tl  : tree topology and branch length are optimised.
+#                 params=lr  : branch length and rate parameters are optimised.
+#                 params=l   : branch length are optimised.
+#                 params=r   : rate parameters are optimised.
+#                 params=n   : no parameter is optimised.
+#
+#         --run_id ID_string
+#                 Append the string ID_string at the end of each PhyML output file.
+#                 This option may be useful when running simulations involving PhyML.
+#
+#
+# **!! One important thing to note is the '-b', which is the bootstrapping command, for our exercises it will always be set to 0 because it is extremely time consuimg. See [V. Bootstrapping](#V.-Bootstrapping) to see how to run boostrap analysis**
+#
+#
+# You can run PhyML in command line like this:
+
+exec_shell("phyml -i results/clownfish_mtdna.phy -v e -c 1 -m JC69 -b 0 -o tlr --run_id=JC69_model")
+# **Q. What do the resulting output files contain? Have a look in
+#     particular at the files finishing by 'stat.txt' and 'tree.txt':**
+
+# **Q. Open an plot the tree file using R. Root the tree using the group of `P.biaculeatus`, `A.percula` and `A.ocellaris` as external.**
+
+
+# ## II. Models of DNA sequence evolution
+#
+# A number of different [Markov](https://en.wikipedia.org/wiki/Markov_chain) models of DNA sequence evolution have been proposed. These [substitution models](https://en.wikipedia.org/wiki/Substitution_model) differ in terms of the parameters used to describe the rates at which one nucleotide replaces another during evolution.
+
+# ### Site-specific rate of evolution 
+#
+# In PhyML, invariable sites can be accounted for with the option `-v e`. The gamma distribution takes into account that not all sites evolves at the same rate, accounted for with the option `-a e`. 
+# The idea is that there is a probability that any site will evolve at a given rate and that probability is drawn from the gamma distribution. For each site, the likelihood is calculated for every possible rate; the likelihood under each rate is multiplied by the probability of that rate under the gamma distribution; and all those likelihoods are added together to calculate the total likelihood for the site.
+
+exec_shell("phyml -i results/clownfish_mtdna.phy -v e -a e -c 4 -m JC69 -b 0 -o tlr --run_id=JC69_GammaR_model")
+# **Q. Why would different sites evolve at different rates?**
+
+# **Q. Compare the likelihood obtained when site-specific rate variation is included versus when it is not. Do we see an improvement?**
+
+
+# ## III. Model Selection Using Likelihood Ratio Tests (LRT)
+#
+# We cannot know in advance what is the best evolutionary model for our
+# DNA sequences. Fortunately, we can test the different models using
+# Likelihood Ratio Tests (LRT). This can be done in R as follows. \
+# Of note, the `+I` indicate that it takes into account invariable sites and the `+G` account for the gamma distribution.
+#
+# ### Akaike Information Criterion
+# As seen in last week's TP, we choose the best fit model based on the lowest AIC, but what is the logic behind it?
+#
+# AIC or Akaike Information Criterion is a single number score used to determine the measure of a model fit and determine the best model of of a given set of models tested. This is important to keep in mind, because all models tested could still not be a great fit on a given dataset.
+#
+# `AIC = -2ln(L) + 2k (L = likelihood, K = #parameters)`
+#
+# which uses a model's maximum likelihood estimation (log-likelihood) as a measure of fit. The model with a maximum likelihood is the one that "fits" the data the best. The natural log of the likelihood is used as a computational convenience. So a low AIC has a high log-likelihood. This also adds a penality for models with higher paramter complexity so the simpliest model is prioritized. 
+#
+# https://builtin.com/data-science/what-is-aic
+
+# We exclude certain models from testing to optimize time usage.
+excluded = c("F81", "F84", "TN93", 
+             "JC69+I", "K80+I", "F81+I", "F84+I", "HKY85+I", "TN93+I", "GTR+I",
+             "JC69+G", "K80+G", "F81+G", "F84+G", "HKY85+G", "TN93+G", "GTR+G",
+             "F81+I+G", "F84+I+G", "TN93+I+G")
+
+phyml.test&lt;-phymltest(seqfile="results/clownfish_mtdna.phy", execname="phyml -b 0 -o lr", append = FALSE, exclude=excluded)
+phyml.test
+plot(phyml.test)
+# **We choose the model with the lowest Akaike value, GTR+I+G**
+
+# **Q. For the mitochondrial region, reconstruct the tree with the best model:**
+
+
+# **Q. For the mitochondrial region, did the topology change between the JC69 model and the best model selected? Try to
+# explain why. What else is different between the two trees built with different models?** 
+#
+# To help the visualisation and comparison of the two trees, you can use the function `cophylo`().
+
+
+# ---
+
+# ## Analysis of nuclear DNA 
+#
+#
+# In the data folder, you will find 2 nuclear regions:
+# -   clownfish\_chr02.fasta
+#
+# -   clownfish\_chr22.fasta
+#
+# Reconstruct a phylogenetic tree for these two regions following the steps we did above with the mtDNA
+
+# Example for chromosome 22
+exec_shell("phyml -i results/clownfish_chr22.phy -m GTR+I+G -b 0 -s SPR -a e -v e --run_id=GTRIG_model_SPR")
+
+
+# **Q. Compare your reconstructed trees on Chromsome 2 and Chromosome 22. Are they the same? Why or why not?**
+# You can again help the comparison using the function `cophylo()`
+
+# ## Concatenate all the DNA regions 
+# Lastly, we concatenate all the DNA regions using the
+# following R code (for simplicity, we ordered the alignment similarly,
+# but you should check this if this is not the case):
+
+chr02&lt;-read.dna("data/clownfish_chr02.fasta", format="fasta")
+chr08&lt;-read.dna("data/clownfish_chr08.fasta", format="fasta")
+chr10&lt;-read.dna("data/clownfish_chr10.fasta", format="fasta")
+chr18&lt;-read.dna("data/clownfish_chr18.fasta", format="fasta")
+chr22&lt;-read.dna("data/clownfish_chr22.fasta", format="fasta")
+mtdna&lt;-read.dna("data/clownfish_mtdna.fasta", format="fasta")
+    
+concat&lt;-cbind(chr02,chr08,chr10,chr18,chr22,mtdna)
+nbSites&lt;-dim(concat)[2]
+write.dna(concat, file="results/clownfish_concat.phy", format="sequential", nbcol=nbSites, colsep="")
+# **Q. Choose then the best options to estimate a single phylogenetic tree for
+# the concatenated data set.**
+
+
+# **Q. Compare what you find with one of the gene trees obtained before.**
+
+
+# ## IV. Topology tests
+#
+#
+# The Maximum Likelihood analyses returned different topologies for the
+# clownfish data set. The question is now to know if the incongruences are
+# due to random errors in the tree reconstruction because of limited
+# amount of data, or due to real biological differences between the DNA
+# regions used. To do this, we can test if the topologies are
+# significantly different given a data set. We will use the
+# Shimodaira-Hasegawa test that is available in the *phangorn* library in
+# R. You first need to install this library.
+#
+# The idea of the test is the following: given a dataset, which topologies
+# cannot differ statistically from the tree reconstructed on the dataset.
+# If they don't differ, it means that the differences are not biologically
+# meaningful.
+#
+# We will do that first using the mtDNA data:
+#
+#
+# 1.  load the mitochondrial alignment into R using the function
+#     *read.dna*
+#
+#
+# 2.  load the two PhyML trees that you reconstructed based on each DNA
+#     region using the functions *read.tree*
+#
+#
+# 3.  load the *phangorn* library and, for each tree, create a *pml*
+#     object (specific to the *phangorn* library) as follow (assuming that
+#     you named your tree *tree*, your DNA matrix *dna* and that the model
+#     of evolution for the mtDNA is GTR+G+I):
+#
+#     ``` {.R fontsize="\\small"}
+#     pml.mtDNA&lt;-pml(unroot(tree), phyDat(dna), model="GTR", k=4, inv=0);
+#     opt.mtDNA&lt;-optim.pml(pml.mtDNA, optQ=TRUE, optBf=TRUE, optEdge=TRUE, optInv=TRUE, optGamma=TRUE);
+#     ```
+#
+#
+# 4.  repeat this process for the other topologies that you have
+#     (naming them, for example, `opt.chrXX`)
+#
+#
+# 5.  use the function *SH.test* to perform the Shimodaira-Hasegawa test
+#
+#     ``` {.R fontsize="\\small"}
+#     sh.mtDNA&lt;-SH.test(opt.mtDNA, opt.chr02, opt.chr22);
+#     ```
+#
+# Repeat the analyses for each DNA region (i.e.&nbsp;use
+# each region as the DNA matrix and test if the trees explain their
+# evolution equally well).
+
+
+# **Q. Which topology is the best?
+# Try to explain the results obtained.**
+
+# ## V. Bootstrapping
+#
+#  [Bootstrapping](https://en.wikipedia.org/wiki/Bootstrapping_(statistics) is a statistical method used to assess the reliability of branches in a phylogenetic tree. It involves resampling the original dataset with replacement to generate multiple pseudo-replicates, which are then used to construct phylogenetic trees. The frequency with which a given branch appears across these trees represents its bootstrap support value, typically expressed as a percentage.
+
+#To run this, it will take ~30-45 minutes so we also provided the output in the results
+exec_shell("phyml -i results/clownfish_mtdna.phy -v e -a e -c 4 -m GTR -b 20 -o tlr --run_id=GTRIG_model")
+tree&lt;-read.tree("results/clownfish_mtdna.phy_phyml_tree_GTRIG_model.txt")
+plot(tree)
+nodelabels(tree$node.label,node=2:tree$Nnode+Ntip(tree),adj=c(1,-0.2),frame="none")
+#from phytools.org
+# **Q. Explain in your own words how the support for the different nodes is obtained with a bootstrap procedure. If you were to code a program that generate the different bootstrap replicates, what would be the principal steps needed to be implemented?**
+
+# ## VI. Search of the optimum tree
+#
+# For most applications we’re forced to search for optimum trees using some type of heuristic search. The most common implementation of heuristic searches generates a starting tree with one of the algorithmic approaches (usually stepwise addition), and then tries to improve on this tree by a series of local rearrangements. Rearrangements are accomplished via branch swapping, and there are a number of approaches. We’ll look at three, from least to most rigorous.
+#
+# * Nearest-neighbor interchange (NNI) is the least rigorous swapping approach
+# * Subtree Pruning-Re-grafting (SPR) is a more rigorous swapping scheme. This method operates by breaking all branches to make subtrees and grafting the subtrees onto each branch of the remaining trees.
+#
+# `-s` option can be either SPR or BEST. 
+#
+# As we saw above in [Reconstructing trees for several regions](#-Reconstructingtreesforseveralregions) we used the SPR method, running: 
+#
+# `exec_shell("phyml -i results/clownfish_chr22.phy -m GTR+I+G -b 0 -s SPR -a e -v e --run_id=GTRIG_model_SPR")`
+#
+# and now we will compare with the NNI method to see how the topology changes within a region:
+
+exec_shell("phyml -i results/clownfish_chr22.phy -m GTR -b 0 -s NNI -a e -v e --run_id=GTRIG_model_NNI")
+chr22_tree_NNI&lt;-read.tree("results/clownfish_mtdna.phy_phyml_tree_GTRIG_model_NNI.txt")
+chr22_tree_NNI&lt;-root(chr22_tree_NNI, c("P.biaculeatus","A.percula","A.ocellaris"), resolve.root=T)
+plot(chr22_tree_NNI,cex=1.5)
+nodelabels()
+plot(cophylo(chr22_tree, chr22_tree_NNI))</code></pre>
+
+
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
