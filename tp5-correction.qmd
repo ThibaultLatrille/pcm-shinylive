@@ -5,286 +5,298 @@ format:
     theme: cosmo
 ---
 
-**Execute this cell before any work:**
+> **Note:** parts of this TP rely on ASTRAL (a Java program), which cannot run in a browser — those steps will fail in Shinylive. Run them locally in R/RStudio.
 
 ```{shinylive-r}
 #| standalone: true
 #| components: [editor, viewer]
+# **Execute this cell before any work:**
+
 options(repr.plot.width=16, repr.plot.height=8)
 setwd("TP5_dating/")
 
 # exec_shell is a function that will be used to execute a shell command
 exec_shell <- function(shell_command){cat(system(shell_command, intern=TRUE), sep='\n')}
-```
+# Dating phylogenetic trees
+# =========================
+#
+# A reminder on dating phylogenetic trees
+# --------------------------
+#
+# ### 1. Modeling substitution rates
+#
+#
+# When building a tree, every reconstruction method outputs **branch length** ($bl$) which are a function of the **rate of substitution** ($\mu$) and the **time of evolution** ($t$):
+#
+# $$bl = \mu * t$$
+#
+# If we want to estimate the divergence time $t$ of each node, we need to separate the two parameters from each branch length.
+#
+# To do so, we need to model how $\mu$ might vary between every branch in the tree. By knowing $\mu$, it is easy to get $t$:
+#
+# $$\frac{bl}{\mu} = t$$
+
+# **How do we model $\mu$?**
+#
+# There are a few possibilities:
+#
+#  - **strict clock:** we can assume that $\mu$ is identical in every branch. By setting $\mu = 1$, all node ages will become proportional to $t$ only.
+#
+#  - **local clocks:** We can try to find lineages where $\mu$ is identical, and then let $\mu$ vary between different lineages.
+#
+#  - **autocorrelated relaxed clock:** $\mu$ is a biological property, so it is possible that $\mu$ is evolving alongside other characteristics of the species. Therefore, we can assume that although $\mu$ is not identical in every branch, there is a correlation between $\mu$ of the ancestral and descendant lineages. The rate of the ancestral branch gives us the mean of a distribution (usually log-normal), and the rates of the descendants are drawn at random from this distribution.
+#
+# ![fig1.png](attachment:ba5d8419-897d-4705-8f1b-116dcd0702d8.png)
+#
+#  - **generalized relaxed clock:** The assumption of a correlated $\mu$ between lineages can be rejected. We are then left with modeling $\mu$ using a statistical distribution such as the log-normal. The rates are drawn from this distribution and assigned to the different branches.
+#
+# ![fig2.png](attachment:eefb2335-9aaa-4d24-bcb2-2aa0af7174b9.png)
+
+# ### 2 Calibrating the tree
+#
+# The second aspect when dating phylogenetic trees has to do with calibrating the tree. Knowing the rate of substitution $\mu$ is one thing, but this will give us a relative time scale. We need to have external information on the absolute dates of some nodes in the tree to be able to translate the relative divergence times into absolute ones.
+#
+# We basically do this by imposing some constraints on some interior nodes. The constraints can be of two sorts:
+#
+# -   **fossils:** usually give us a minimum time for a node. We know the node is as old as the fossil, but it could be older. Some methods have been developed that allow fossils to be integrated in the prior for the tree (see the **Fossilized Birth-Death model** , [Heath et al. 2014 PNAS](https://www.pnas.org/doi/10.1073/pnas.1319091111)).
+#
+# ![fig3.png](attachment:0f86d106-a4c4-4df5-bdd3-c06ac71969fc.png)
+#
+# -   **geological events:** can give us a maximum time for a node. For example, a speciation event happening in an oceanic island constrain the age of the speciation to be at most as old as the origin of the island (for instance, the estimated age of the Hawaiian Islands for estimating molecular evolutionary rates of different taxa, [Fleisher et al., 1998](https://doi.org/10.1046/j.1365-294x.1998.00364.x)).
+#
+# ![fig4.png](attachment:e5f2834b-a814-428d-9cc8-f72548b2cab7.png)
+#
+# What is important to remember is that these constraints are very important to get accurate divergence times. The more you have, and the more evenly they are distributed along the tree, the better will the estimation be.
+
+# ---
+
+# ## Dating phylogenetic trees with BEAST2
+#
+# **BEAST2** is a program to reconstruct and date phylogenetic trees (available [here](https://www.beast2.org/)). It uses a Markov Chain Monte Carlo (MCMC) algorithm to do two steps at once:
+# 1) search the tree space to find the topologies plausible for your data.
+# 2) estimate the rate of evolution and divergence time of each branch.
+#
+# By doing this, BEAST2 incorporates uncertainty from the model of evolution, topology reconstruction, and estimation of the evolutionary rates into the final divergence date estimates.
+#
+# In addition to BEAST2, we will need the following additional softwares: 
+#
+# - **BEAUti2** (Bayesian Evolutionary Analysis Utility, provided as part of the [BEAST2 package](https://www.beast2.org/)): a graphical user interface tool for generating XML configuration files, containing the data and full instructions for the BEAST2 analyses.
+# - **TreeAnnotator** (provided as part of the [BEAST2 package](https://www.beast2.org/)): used to summarize the posterior sample of trees to produce a maximum clade credibility tree. 
+# - **Tracer** (available [here](https://beast.community/tracer)), which is used to summarize the posterior estimates of the various parameters sampled by the MCMC. This program can be used for visual inspection and to assess convergence. It helps to quickly view median estimates and 95% highest posterior density intervals of the parameters, and calculates the effective sample sizes (ESS) of parameters. It can also be used to investigate potential parameter correlations
+# - **FigTree** (available [here](http://beast.community/figtree)), which is used for viewing trees and producing publication-quality figures. It can interpret the node-annotations created on the summary trees by TreeAnnotator, allowing the user to display node-based statistics (e.g. posterior probabilities).
+#
+# You can download the latest version of these softwares on your computer (latest version of BEAST2: **2.7.8**), set up and run the analyses as described below. 
+#
+# If you do not manage to install BEAST2 on your computer and want to run BEAST2 on nuvolos, see [Run BEAST2 on Nuvolos](#Run-BEAST2-on-Nuvolos).
+
+# ### Setting up BEAST2 command file
+#
+# We want to obtain a dated phylogenetic tree for the clownfishes using 4 nuclear regions (i.e., *chr02*, *chr08*, *chr10* and *chr22*, available in the *data* folder). Download these files locally to run the analyses on your computer.
+#
+# We will generate the BEAST2 XML configuration file using `BEAUTi`. 
+#
+# 1.  **Open** `BEAUTi` and import 4 nuclear genomic regions (i.e. chr02, chr08, chr10 and chr22) using `File` → `Import Alignment...` or by simply dragging the files into the `BEAUTi` window.
+#
+# 2. **Set up the shared model**. Select the four regions and:
+# >- Link the **Clock Model**, as we assume that the rate of variation across branches is similar for these genes.
+# >- Link the **Tree**, single shared phylogenetic tree for all partitions.
+# >- Leave the **Site Model** unlinked, so that each partition can have its own model of evolution.
+#
+# 3.  **Go to the `Site Model` tab** and choose the model of evolution for each DNA region. Ideally, select the best-fitting model for each region (as determined previously using TP_phyml). For simplicity, you can use the GTR+G+I model for all four partitions. For each partition, select the **GTR** model, set the Gamma Category Count to 4 (to discretize the gamma distribution in 4 bins), and check the **estimate** box of the Proportion Invariants. To make sure that the proportion of invariant sites is estimated, set the initial value to 0.1. Finally, make sure that the **Substitution Rate** is set to be estimated for each region (this allows for variation in evolutionary rates among genes).
+#
+# 4.  **Click on the `Clock Model` tab** and select the **Relaxed Clock Log Normal** model. We want to estimate the `Clock.rate` parameter. To be able to check the **estimate** box, you may need to uncheck the option `Mode` → `Automatic set clock rate` (in the menu bar). 
+#
+# 5.  **In the `Priors` tab**, set the priors on the topologies to `Birth Death Model`. Leave all other priors at their default values. 
+#
+# 6.  **Define the calibration nodes** in the `Priors` tab. We will define here two calibration nodes and enforce the corresponding clades to be monophyletic in the trees sampled by the MCMC. Keep in mind that by doing this, we restrict the prior on tree topologies by setting a probability of zero to the ones not showing monophyly for these clades.
+#
+#     >1. **Calibration node 1**: root of the clownfishes. 
+#     >- click the `+ Add Prior` button (at the bottom of the panel), select **MRCA prior**
+#     >- assign a **Taxon set label** (such as "root" or "clownfishes"). 
+#     >- add all the clownfish species (corresponding here to all the species in the data) and *Ok*. 
+#     >- check the **monophyletic** box to enforme monophyly.
+#     >- Because we expect the origin of the clownfishes to be around 15 milion years ago, set for this prior a Log-Normal distribution with `M=Log(Mean)= 2.75`, `S=Log(Stdev)= 0.25` and `Offset= 0`.
+#
+#
+#     >2. **Calibration node 2**: Clownfish African clade
+#     >- click the `+ Add Prior` button (at the bottom of the panel), select **MRCA prior**
+#     >- assign a **Taxon set label** (such as "African"). 
+#     >- add the species belonging to the African clade, i.e. *A. allardi*, *A. chagosensis*, *A. latifasciatus*, *A. chrysogaster*, *A. bicinctus*, *A. omanensis* and *A. nigripes*.
+#     >- check the **monophyletic** box to enforme monophyly,
+#     >- Because we expect the African Clade to have originated around 4 milion years ago, set for this prior a Log-Normal distribution with `M=Log(Mean)= 1.5`, ` S=Log(Stdev)= 0.25` and `Offset= 0.0`.    
+#
+#
+# 7.   **Set the MCMC options** in the `MCMC` tab. 
+# The `Chain Length `defines how many steps the MCMC algorithm will run. The default value of 10,000,000 is arbitrary and should be adapted based on dataset size, model complexity, and required precision.
+# Alternatively, you can set a higher value, monitor convergence with Tracer while the analysis is running (see below), and manually stop the run once convergence is reached.
+#
+# Finally, **generate the XML command** file by saving your setup.
+
+# ### Running BEAST2
+#
+# Run BEAST2 with the saved xml file as input. You can also run BEAST2 in command line:
+#
+# ```
+# path/to/beast -prefix yourPrefix yourXMLfile.xml
+# ```
+
+# ### Analysing the results with Tracer
+#
+# Open the file ending by *.log* into Tracer to check if you ran the MCMC chain long enough to reach equilibrium for the different parameters estimated. You should also check the ESS statistics, which measure the number of independent samples that the trace is equivalent to. ESSs lower than 100 (marked in red by Tracer) means that the trace contained a lot of correlated samples and thus may not represent the posterior distribution well. Ideally, ESSs values should be higher than 100 (or 200). More information on analysing BEAST2 output with Tracer can be found [here](https://beast.community/analysing_beast_output).
+
+# If the chain has been ran long enough, answer the following questions:
+
+# **Question 1**: How old is the root of the tree? Give the mean as well as the 95% highest posterior density (HPD).
+
+# <span style="color:gray">
+#
+# >**Correction** 
+# >    
+# >**!! Values for the parameters in this correction are based on the results obtained with **BEAST2 version 2.6.3** and provided in the *results_provided* folder. Estimates should be similar with the newer version of BEAST2!!**. 
+# >
+# >You can look at this parameter in Tracer (or in figtree, but in Tracer is easier). Specifically, look at the *mrca.age(root)* variable. The units for this variable are the same as the units for the branch lengths in the tree, so it will depend on the calibration information we give — in our case, it is in millions of years. 
+# >   
+# >If you select this variable, the **Estimates** tab will display the value along with the 95% Highest Posterior Density (HPD) interval.
+# >
+# >According to the results, the root of the tree is **11.4453** million years old, with a 95% HPD ranging from **7.45** to **15.67** million years.
+
+# **Question 2**: What do the parameters `ucldMean`, `rate.mean` and `mutationRate` mean?
+
+# <span style="color:gray">
+#
+# >**Correction** 
+# >
+# >- **ucldMean**: this is the mean rate under the uncorrelated log-normal relaxed molecular clock (in real space). So if we have 10 branches, ucld.mean is the sum of rate of each branch divided by 10. The unit of **ucldMean** is substitutions per site per unit time. Since some branches represent much more time than others, **ucldMean** will not necessarily be the same as the total number of substitutions per site divided by the total amount of time that the tree represents.\https://www.beast2.org/parameters/
+# >- **rate.mean**: this parameter is the total number of substitutions per site divided by the total amount of time that the tree represents. It is the mean rate of each branch weighted by their length (mean rate x time) divided by the sum of all branch lengths. If the value is very different from **ucldMean**, it means that the rate of substitution is heterogeneous across the branches.\
+#     https://beast2.blogs.auckland.ac.nz/what-is-the-difference-between-the-meanrate-and-ucld-mean-rate-parameters/
+#
+# >  - **mutation.rate**: is the evolutionary rate of a particular DNA region whose sequence is used to reconstruct the phylogeny. It is relative to **rate.mean**.
+
+# **Question 3**: How fast do the different DNA regions evolve?
+
+# <span style="color:gray">
+#
+# >**Correction** 
+# >    
+# >**!! Values for the parameters in this correction are based on the results obtained with **BEAST2 version 2.6.3** and provided in the *results_provided* folder. Estimates should be similar with the newer version of BEAST2!!**. 
+# >  
+# >To answer this question, we need to look at the mutation.rate of each partition. This rate is relative to the rate.mean (which is estimated here to be **1.51e-3**). Thus:
+# > 
+# >- chr02 is evolving **1.329** times faster than the mean rate (corresponding to a rate of **2.0e-3**)
+# >- chr08 is evolving slightly (**1.093** times) faster  than the mean rate (corresponding to a rate of **1.65e-3**)
+# >- chr10 is evolving slightly (**0.987** times) slower than the mean rate (corresponding to a rate of **1.49e-3**)   
+# >- chr22 is evolving **0.591** times slower than the mean rate (corresponding to a rate of **8.9e-4**)
+
+# **Question 4**: What source of error do these estimates include?
+
+# <span style="color:gray">
+#
+# >**Correction** 
+# >
+# >The estimates include the error on the tree topology, time of divergence of each node, rates of substitution of each branch and errors on the parameters of the subsitution model.
+
+# **Question 5**: Is the rate of evolution significantly different in different lineages? For this, have a look at the parameter `rate.coefficientOfVariation`.
+
+# <span style="color:gray">
+#
+# >**Correction** 
+# >
+# >**!! Values for the parameters in this correction are based on the results obtained with **BEAST2 version 2.6.3** and provided in the *results_provided* folder. Estimates should be similar with the newer version of BEAST2!!**. 
+# >
+# >To answer this question, we can look at the posterior distribution of the `rate.coefficientOfVariation` parameter. If the 95\% of the distribution excludes 0, there is no correlation of rates between branches.
+# >
+# >In the analyses here, we can see that the distribution of the coefficient of variation does not include 0 (95\% HPD Interval: **[0.1894, 0.3161]**). Thus, there is a significant difference between the rates in different lineages. 
+#
+# </span>
+
+# ### Summarize the BEAST2 output with TreeAnnotator
+#
+# Use the program `TreeAnnotator` to summarize the information found in the set of plausible trees sampled. For this, set a burnin period based on the trace shown by Tracer, a posterior probability limit of 0.5, a target tree type as Maximum clade credibility, a node heights as Mean heights. Press `Run` to execute the analysis.
+#
+# Open the resulting file in `FigTree`. Turn on the `Node Bars` and `Branch Labels`. 
+#
+# **Question 6**: What kind of information is displayed?
+
+# <span style="color:gray">
+#
+# >**Correction**
+# >    
+# > `Node Bars` displays the estimation of age for each node and `Branch Labels` can display evolutionary times of branches.
+#
+# </span>
+
+# **Question 7**: What is the marginal posterior estimate and HPD for the *A. ocellaris* and *A. percula* split?
+
+# <span style="color:gray">
+#
+# >**Correction**
+# >To obtain this information, looking at the posterior distribution of this specific node in figtree.
+# >   
+# >The marginal posterior estimate for the *A. ocellaris* and *A. percula* split is **3.498** million years while the 95% HPD is **(2.060, 5.45)** million years.
+
+# **Question 8**: What is the age of the clownfish node inlcuding all species except *A. ocellaris*, *A. percula*, *A. latezonatus* and *P. biaculeatus*?
+
+# <span style="color:gray">
+#
+# >**Correction**
+# >
+# >This is obtained by simply looking at the posterior distribution of this specific node in figtree.
+# >
+# >The age of the clownfish node including all species except *A. ocellaris*, *A. percula*, *A. latezonatus* and *P. biaculeatus* is *7.51* million years. The 95% HPD is **(4.897, 10.41)** million years.  
+#
+# </span>
+
+# ___
+
+# ### Run BEAST2 on Nuvolos
+
+# If you have problems installing BEAST2 or struggle running it locally, BEAST2 (**version 2.6.3**) is available on Nuvolos. 
+#
+# To ensure compatibility, the XML configuration file must be generated using the same version of `BEAUTi`— specifically, the one included in BEAST **version 2.6.3**.
+#
+# You can download this version of the software [here](https://github.com/CompEvol/beast2/releases/tag/v2.6.3) if you’d like to create the XML configuration file yourself following the instructions [above](#Setting-up-BEAST2-command-file). Alternatively, a pre-generated XML configuration file is available in the *data* folder.
+
+# Once you obtained the XML configuration file, you can run BEAST2 like this:
+#
+#     beast -prefix results/ data/clownfish_clock_2.6.xml
 
-Dating phylogenetic trees
-=========================
-
-A reminder on dating phylogenetic trees
---------------------------
-
-### 1. Modeling substitution rates
-
-
-When building a tree, every reconstruction method outputs **branch length** ($bl$) which are a function of the **rate of substitution** ($\mu$) and the **time of evolution** ($t$):
-
-$$bl = \mu * t$$
-
-If we want to estimate the divergence time $t$ of each node, we need to separate the two parameters from each branch length.
-
-To do so, we need to model how $\mu$ might vary between every branch in the tree. By knowing $\mu$, it is easy to get $t$:
-
-$$\frac{bl}{\mu} = t$$
-
-**How do we model $\mu$?**
-    
-There are a few possibilities:
-
- - **strict clock:** we can assume that $\mu$ is identical in every branch. By setting $\mu = 1$, all node ages will become proportional to $t$ only.
-
- - **local clocks:** We can try to find lineages where $\mu$ is identical, and then let $\mu$ vary between different lineages.
-
- - **autocorrelated relaxed clock:** $\mu$ is a biological property, so it is possible that $\mu$ is evolving alongside other characteristics of the species. Therefore, we can assume that although $\mu$ is not identical in every branch, there is a correlation between $\mu$ of the ancestral and descendant lineages. The rate of the ancestral branch gives us the mean of a distribution (usually log-normal), and the rates of the descendants are drawn at random from this distribution.
-    
-![fig1.png](attachment:ba5d8419-897d-4705-8f1b-116dcd0702d8.png)
-
- - **generalized relaxed clock:** The assumption of a correlated $\mu$ between lineages can be rejected. We are then left with modeling $\mu$ using a statistical distribution such as the log-normal. The rates are drawn from this distribution and assigned to the different branches.
-  
-![fig2.png](attachment:eefb2335-9aaa-4d24-bcb2-2aa0af7174b9.png)
-
-### 2 Calibrating the tree
-
-The second aspect when dating phylogenetic trees has to do with calibrating the tree. Knowing the rate of substitution $\mu$ is one thing, but this will give us a relative time scale. We need to have external information on the absolute dates of some nodes in the tree to be able to translate the relative divergence times into absolute ones.
-
-We basically do this by imposing some constraints on some interior nodes. The constraints can be of two sorts:
-
--   **fossils:** usually give us a minimum time for a node. We know the node is as old as the fossil, but it could be older. Some methods have been developed that allow fossils to be integrated in the prior for the tree (see the **Fossilized Birth-Death model** , [Heath et al. 2014 PNAS](https://www.pnas.org/doi/10.1073/pnas.1319091111)).
-
-![fig3.png](attachment:0f86d106-a4c4-4df5-bdd3-c06ac71969fc.png)
-
--   **geological events:** can give us a maximum time for a node. For example, a speciation event happening in an oceanic island constrain the age of the speciation to be at most as old as the origin of the island (for instance, the estimated age of the Hawaiian Islands for estimating molecular evolutionary rates of different taxa, [Fleisher et al., 1998](https://doi.org/10.1046/j.1365-294x.1998.00364.x)).
-
-![fig4.png](attachment:e5f2834b-a814-428d-9cc8-f72548b2cab7.png)
-
-What is important to remember is that these constraints are very important to get accurate divergence times. The more you have, and the more evenly they are distributed along the tree, the better will the estimation be.
-
----
-
-## Dating phylogenetic trees with BEAST2
-
-**BEAST2** is a program to reconstruct and date phylogenetic trees (available [here](https://www.beast2.org/)). It uses a Markov Chain Monte Carlo (MCMC) algorithm to do two steps at once:
-1) search the tree space to find the topologies plausible for your data.
-2) estimate the rate of evolution and divergence time of each branch.
-
-By doing this, BEAST2 incorporates uncertainty from the model of evolution, topology reconstruction, and estimation of the evolutionary rates into the final divergence date estimates.
-
-In addition to BEAST2, we will need the following additional softwares: 
-
-- **BEAUti2** (Bayesian Evolutionary Analysis Utility, provided as part of the [BEAST2 package](https://www.beast2.org/)): a graphical user interface tool for generating XML configuration files, containing the data and full instructions for the BEAST2 analyses.
-- **TreeAnnotator** (provided as part of the [BEAST2 package](https://www.beast2.org/)): used to summarize the posterior sample of trees to produce a maximum clade credibility tree. 
-- **Tracer** (available [here](https://beast.community/tracer)), which is used to summarize the posterior estimates of the various parameters sampled by the MCMC. This program can be used for visual inspection and to assess convergence. It helps to quickly view median estimates and 95% highest posterior density intervals of the parameters, and calculates the effective sample sizes (ESS) of parameters. It can also be used to investigate potential parameter correlations
-- **FigTree** (available [here](http://beast.community/figtree)), which is used for viewing trees and producing publication-quality figures. It can interpret the node-annotations created on the summary trees by TreeAnnotator, allowing the user to display node-based statistics (e.g. posterior probabilities).
-
-You can download the latest version of these softwares on your computer (latest version of BEAST2: **2.7.8**), set up and run the analyses as described below. 
-
-If you do not manage to install BEAST2 on your computer and want to run BEAST2 on nuvolos, see [Run BEAST2 on Nuvolos](#Run-BEAST2-on-Nuvolos).
-
-### Setting up BEAST2 command file
-
-We want to obtain a dated phylogenetic tree for the clownfishes using 4 nuclear regions (i.e., *chr02*, *chr08*, *chr10* and *chr22*, available in the *data* folder). Download these files locally to run the analyses on your computer.
-
-We will generate the BEAST2 XML configuration file using `BEAUTi`. 
-
-1.  **Open** `BEAUTi` and import 4 nuclear genomic regions (i.e. chr02, chr08, chr10 and chr22) using `File` → `Import Alignment...` or by simply dragging the files into the `BEAUTi` window.
-
-2. **Set up the shared model**. Select the four regions and:
->- Link the **Clock Model**, as we assume that the rate of variation across branches is similar for these genes.
->- Link the **Tree**, single shared phylogenetic tree for all partitions.
->- Leave the **Site Model** unlinked, so that each partition can have its own model of evolution.
-
-3.  **Go to the `Site Model` tab** and choose the model of evolution for each DNA region. Ideally, select the best-fitting model for each region (as determined previously using TP_phyml). For simplicity, you can use the GTR+G+I model for all four partitions. For each partition, select the **GTR** model, set the Gamma Category Count to 4 (to discretize the gamma distribution in 4 bins), and check the **estimate** box of the Proportion Invariants. To make sure that the proportion of invariant sites is estimated, set the initial value to 0.1. Finally, make sure that the **Substitution Rate** is set to be estimated for each region (this allows for variation in evolutionary rates among genes).
-
-4.  **Click on the `Clock Model` tab** and select the **Relaxed Clock Log Normal** model. We want to estimate the `Clock.rate` parameter. To be able to check the **estimate** box, you may need to uncheck the option `Mode` → `Automatic set clock rate` (in the menu bar). 
-
-5.  **In the `Priors` tab**, set the priors on the topologies to `Birth Death Model`. Leave all other priors at their default values. 
-
-6.  **Define the calibration nodes** in the `Priors` tab. We will define here two calibration nodes and enforce the corresponding clades to be monophyletic in the trees sampled by the MCMC. Keep in mind that by doing this, we restrict the prior on tree topologies by setting a probability of zero to the ones not showing monophyly for these clades.
-
-    >1. **Calibration node 1**: root of the clownfishes. 
-    >- click the `+ Add Prior` button (at the bottom of the panel), select **MRCA prior**
-    >- assign a **Taxon set label** (such as "root" or "clownfishes"). 
-    >- add all the clownfish species (corresponding here to all the species in the data) and *Ok*. 
-    >- check the **monophyletic** box to enforme monophyly.
-    >- Because we expect the origin of the clownfishes to be around 15 milion years ago, set for this prior a Log-Normal distribution with `M=Log(Mean)= 2.75`, `S=Log(Stdev)= 0.25` and `Offset= 0`.
-    
-    
-    >2. **Calibration node 2**: Clownfish African clade
-    >- click the `+ Add Prior` button (at the bottom of the panel), select **MRCA prior**
-    >- assign a **Taxon set label** (such as "African"). 
-    >- add the species belonging to the African clade, i.e. *A. allardi*, *A. chagosensis*, *A. latifasciatus*, *A. chrysogaster*, *A. bicinctus*, *A. omanensis* and *A. nigripes*.
-    >- check the **monophyletic** box to enforme monophyly,
-    >- Because we expect the African Clade to have originated around 4 milion years ago, set for this prior a Log-Normal distribution with `M=Log(Mean)= 1.5`, ` S=Log(Stdev)= 0.25` and `Offset= 0.0`.    
- 
-
-7.   **Set the MCMC options** in the `MCMC` tab. 
-The `Chain Length `defines how many steps the MCMC algorithm will run. The default value of 10,000,000 is arbitrary and should be adapted based on dataset size, model complexity, and required precision.
-Alternatively, you can set a higher value, monitor convergence with Tracer while the analysis is running (see below), and manually stop the run once convergence is reached.
-
-Finally, **generate the XML command** file by saving your setup.
-
-### Running BEAST2
-
-Run BEAST2 with the saved xml file as input. You can also run BEAST2 in command line:
-
-```
-path/to/beast -prefix yourPrefix yourXMLfile.xml
-```
-
-### Analysing the results with Tracer
-
-Open the file ending by *.log* into Tracer to check if you ran the MCMC chain long enough to reach equilibrium for the different parameters estimated. You should also check the ESS statistics, which measure the number of independent samples that the trace is equivalent to. ESSs lower than 100 (marked in red by Tracer) means that the trace contained a lot of correlated samples and thus may not represent the posterior distribution well. Ideally, ESSs values should be higher than 100 (or 200). More information on analysing BEAST2 output with Tracer can be found [here](https://beast.community/analysing_beast_output).
-
-If the chain has been ran long enough, answer the following questions:
-
-**Question 1**: How old is the root of the tree? Give the mean as well as the 95% highest posterior density (HPD).
-
-<span style="color:gray">
-    
->**Correction** 
->    
->**!! Values for the parameters in this correction are based on the results obtained with **BEAST2 version 2.6.3** and provided in the *results_provided* folder. Estimates should be similar with the newer version of BEAST2!!**. 
->
->You can look at this parameter in Tracer (or in figtree, but in Tracer is easier). Specifically, look at the *mrca.age(root)* variable. The units for this variable are the same as the units for the branch lengths in the tree, so it will depend on the calibration information we give — in our case, it is in millions of years. 
->   
->If you select this variable, the **Estimates** tab will display the value along with the 95% Highest Posterior Density (HPD) interval.
->
->According to the results, the root of the tree is **11.4453** million years old, with a 95% HPD ranging from **7.45** to **15.67** million years.
-
-**Question 2**: What do the parameters `ucldMean`, `rate.mean` and `mutationRate` mean?
-
-<span style="color:gray">
-    
->**Correction** 
->
->- **ucldMean**: this is the mean rate under the uncorrelated log-normal relaxed molecular clock (in real space). So if we have 10 branches, ucld.mean is the sum of rate of each branch divided by 10. The unit of **ucldMean** is substitutions per site per unit time. Since some branches represent much more time than others, **ucldMean** will not necessarily be the same as the total number of substitutions per site divided by the total amount of time that the tree represents.\https://www.beast2.org/parameters/
->- **rate.mean**: this parameter is the total number of substitutions per site divided by the total amount of time that the tree represents. It is the mean rate of each branch weighted by their length (mean rate x time) divided by the sum of all branch lengths. If the value is very different from **ucldMean**, it means that the rate of substitution is heterogeneous across the branches.\
-    https://beast2.blogs.auckland.ac.nz/what-is-the-difference-between-the-meanrate-and-ucld-mean-rate-parameters/
-
->  - **mutation.rate**: is the evolutionary rate of a particular DNA region whose sequence is used to reconstruct the phylogeny. It is relative to **rate.mean**.
-
-**Question 3**: How fast do the different DNA regions evolve?
-
-<span style="color:gray">
- 
->**Correction** 
->    
->**!! Values for the parameters in this correction are based on the results obtained with **BEAST2 version 2.6.3** and provided in the *results_provided* folder. Estimates should be similar with the newer version of BEAST2!!**. 
->  
->To answer this question, we need to look at the mutation.rate of each partition. This rate is relative to the rate.mean (which is estimated here to be **1.51e-3**). Thus:
-> 
->- chr02 is evolving **1.329** times faster than the mean rate (corresponding to a rate of **2.0e-3**)
->- chr08 is evolving slightly (**1.093** times) faster  than the mean rate (corresponding to a rate of **1.65e-3**)
->- chr10 is evolving slightly (**0.987** times) slower than the mean rate (corresponding to a rate of **1.49e-3**)   
->- chr22 is evolving **0.591** times slower than the mean rate (corresponding to a rate of **8.9e-4**)
-
-**Question 4**: What source of error do these estimates include?
-
-<span style="color:gray">
-
->**Correction** 
->
->The estimates include the error on the tree topology, time of divergence of each node, rates of substitution of each branch and errors on the parameters of the subsitution model.
-
-**Question 5**: Is the rate of evolution significantly different in different lineages? For this, have a look at the parameter `rate.coefficientOfVariation`.
-
-<span style="color:gray">
-    
->**Correction** 
->
->**!! Values for the parameters in this correction are based on the results obtained with **BEAST2 version 2.6.3** and provided in the *results_provided* folder. Estimates should be similar with the newer version of BEAST2!!**. 
->
->To answer this question, we can look at the posterior distribution of the `rate.coefficientOfVariation` parameter. If the 95\% of the distribution excludes 0, there is no correlation of rates between branches.
->
->In the analyses here, we can see that the distribution of the coefficient of variation does not include 0 (95\% HPD Interval: **[0.1894, 0.3161]**). Thus, there is a significant difference between the rates in different lineages. 
-
-</span>
-
-### Summarize the BEAST2 output with TreeAnnotator
-
-Use the program `TreeAnnotator` to summarize the information found in the set of plausible trees sampled. For this, set a burnin period based on the trace shown by Tracer, a posterior probability limit of 0.5, a target tree type as Maximum clade credibility, a node heights as Mean heights. Press `Run` to execute the analysis.
-    
-Open the resulting file in `FigTree`. Turn on the `Node Bars` and `Branch Labels`. 
-
-**Question 6**: What kind of information is displayed?
-
-<span style="color:gray">
-
->**Correction**
->    
-> `Node Bars` displays the estimation of age for each node and `Branch Labels` can display evolutionary times of branches.
-    
-</span>
-
-**Question 7**: What is the marginal posterior estimate and HPD for the *A. ocellaris* and *A. percula* split?
-
-<span style="color:gray">
-
->**Correction**
->To obtain this information, looking at the posterior distribution of this specific node in figtree.
->   
->The marginal posterior estimate for the *A. ocellaris* and *A. percula* split is **3.498** million years while the 95% HPD is **(2.060, 5.45)** million years.
-
-**Question 8**: What is the age of the clownfish node inlcuding all species except *A. ocellaris*, *A. percula*, *A. latezonatus* and *P. biaculeatus*?
-
-<span style="color:gray">
-
->**Correction**
->
->This is obtained by simply looking at the posterior distribution of this specific node in figtree.
->
->The age of the clownfish node including all species except *A. ocellaris*, *A. percula*, *A. latezonatus* and *P. biaculeatus* is *7.51* million years. The 95% HPD is **(4.897, 10.41)** million years.  
-    
-</span>
-
-___
-
-### Run BEAST2 on Nuvolos
-
-If you have problems installing BEAST2 or struggle running it locally, BEAST2 (**version 2.6.3**) is available on Nuvolos. 
-
-To ensure compatibility, the XML configuration file must be generated using the same version of `BEAUTi`— specifically, the one included in BEAST **version 2.6.3**.
-
-You can download this version of the software [here](https://github.com/CompEvol/beast2/releases/tag/v2.6.3) if you’d like to create the XML configuration file yourself following the instructions [above](#Setting-up-BEAST2-command-file). Alternatively, a pre-generated XML configuration file is available in the *data* folder.
-
-Once you obtained the XML configuration file, you can run BEAST2 like this:
-
-    beast -prefix results/ data/clownfish_clock_2.6.xml
-
-```{shinylive-r}
-#| standalone: true
-#| components: [editor, viewer]
 exec_shell("beast -prefix results/ data/clownfish_clock_2.6.xml")
 ```
 
 Once the analysis is completed, you can download the resulting files and review them as described in the [Analysing the results with Tracer](#Analysing-the-results-with-Tracer) section.
 
-___
+```{shinylive-r}
+#| standalone: true
+#| components: [editor, viewer]
+# ___
+
+```
 
 ## Impact of the input data and calibration points on the phylogenetic dating
 
-We can explore how the **input data** and the **calibration settings** impact the output of BEAST2.
-Specifically, we will examine the impact of three different settings on the resulting dated tree:
-1. Keep only one nuclear region (e.g., chr22)
-2. Remove the calibration prior for the African clownfish clade
-3. Remove all calibration points
+```{shinylive-r}
+#| standalone: true
+#| components: [editor, viewer]
+# We can explore how the **input data** and the **calibration settings** impact the output of BEAST2.
+# Specifically, we will examine the impact of three different settings on the resulting dated tree:
+# 1. Keep only one nuclear region (e.g., chr22)
+# 2. Remove the calibration prior for the African clownfish clade
+# 3. Remove all calibration points
+
+```
 
 ### 1. Keep only one nuclear region
 
-Open `BEAUTi` and load the XML file that you generated. Remove the DNA regions *chr02*, *chr08* and *chr10* from the data. Re-run the analysis. 
+```{shinylive-r}
+#| standalone: true
+#| components: [editor, viewer]
+# Open `BEAUTi` and load the XML file that you generated. Remove the DNA regions *chr02*, *chr08* and *chr10* from the data. Re-run the analysis. 
+#
+# How do the posterior clade probabilities change? How do the divergence time estimates change?
+#
+# Try to explain the impact of this change on your dating analysis.
 
-How do the posterior clade probabilities change? How do the divergence time estimates change?
-
-Try to explain the impact of this change on your dating analysis.
+```
 
 <span style="color:gray">
 
@@ -295,7 +307,12 @@ Try to explain the impact of this change on your dating analysis.
 >The divergence time estimates shift to older ages (and their 95% HPD intervals become wider). We saw above that the chr22 region was the region evolving slower. Since this region evolves slower, fewer substitutions are observed over time, which can make lineages appear to have diverged earlier. 
 </span>
 
-### 2. Remove the calibration prior for the African clownfish clade
+```{shinylive-r}
+#| standalone: true
+#| components: [editor, viewer]
+# ### 2. Remove the calibration prior for the African clownfish clade
+
+```
 
 Open `Beauti` and load the original XML file (containing data for the 4 nuclear regions). This time, remove the calibration prior for the African clownfish clade. Re-run the analysis.
 
@@ -303,22 +320,32 @@ Is the posterior distribution for the missing calibration congruent with the pri
 
 Try to explain the impact of this change on your dating analysis.
 
-<span style="color:gray">
-    
->**Correction**
->
->The African clade is no longer monophyletic and the age estimate for the group is larger. 
->    
->The posterior from the analysis without the calibration is different from the prior used in the initial analysis. It shows that the calibrations that we introduce constrain the analysis and that the effect can be quite substantial.    
-</span>
+```{shinylive-r}
+#| standalone: true
+#| components: [editor, viewer]
+# <span style="color:gray">
+#
+# >**Correction**
+# >
+# >The African clade is no longer monophyletic and the age estimate for the group is larger. 
+# >    
+# >The posterior from the analysis without the calibration is different from the prior used in the initial analysis. It shows that the calibrations that we introduce constrain the analysis and that the effect can be quite substantial.    
+# </span>
+
+```
 
 ### 3. Remove all calibration points
 
-Open `Beauti` and load the original XML file (containing data for the 4 nuclear regions). This time, remove all calibration points and change the clock model from `Uncorrelated Relaxed Log Normal` to  `Strict clock` (don't estimate the clock rate). Re-run the analysis. 
+```{shinylive-r}
+#| standalone: true
+#| components: [editor, viewer]
+# Open `Beauti` and load the original XML file (containing data for the 4 nuclear regions). This time, remove all calibration points and change the clock model from `Uncorrelated Relaxed Log Normal` to  `Strict clock` (don't estimate the clock rate). Re-run the analysis. 
+#
+# How different are the age estimates? Do they make sense?
+#
+# Try to explain the impact of this change on your dating analysis.
 
-How different are the age estimates? Do they make sense?
-
-Try to explain the impact of this change on your dating analysis.
+```
 
 <span style="color:gray">
 

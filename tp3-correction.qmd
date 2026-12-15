@@ -5,11 +5,11 @@ format:
     theme: cosmo
 ---
 
-**Execute this cell before any work:**
-
 ```{shinylive-r}
 #| standalone: true
 #| components: [editor, viewer]
+# **Execute this cell before any work:**
+
 options(repr.plot.width=20, repr.plot.height=20)
 setwd("TP3_speciestree/")
 
@@ -20,21 +20,31 @@ library("ape")
 
 # Gene trees and species trees estimation
 
-Last week, we saw that different genes can generate conflicting phylogenies. If we want to create a phylogenetic tree that best represents a species evolutionary history, we need to integrate the discrepancies found among gene trees and find consensus phylogenies. Additionally, we need to have a good image of the uncertainties associated with species tree reconstruction.
+```{shinylive-r}
+#| standalone: true
+#| components: [editor, viewer]
+# Last week, we saw that different genes can generate conflicting phylogenies. If we want to create a phylogenetic tree that best represents a species evolutionary history, we need to integrate the discrepancies found among gene trees and find consensus phylogenies. Additionally, we need to have a good image of the uncertainties associated with species tree reconstruction.
+
+```
 
 ### Part 1. ASTRAL
-
-We will use ASTRAL-III to estimate clownfish species tree given a set of gene trees with the R package `AstralPlane`, which is meant to facilitate running ASTRAL-III analyses and plotting the results (https://github.com/chutter/AstralPlane). 
-
-**Open the AstralPlane github page to find the package's documentation**
-
-First, we will estimate clownfish species tree using the trees obtained for different chromosomes (see TP_phyml). We will also provide a copy of the chromosomes' trees in `./data/Chromosome_trees`
-
-We set up the analysis by providing the path to directory containing the trees and the name for the outputs and the results. For more information, see `?setupAstral`
 
 ```{shinylive-r}
 #| standalone: true
 #| components: [editor, viewer]
+# We will use ASTRAL-III to estimate clownfish species tree given a set of gene trees with the R package `AstralPlane`, which is meant to facilitate running ASTRAL-III analyses and plotting the results (https://github.com/chutter/AstralPlane). 
+#
+# **Open the AstralPlane github page to find the package's documentation**
+
+```
+
+First, we will estimate clownfish species tree using the trees obtained for different chromosomes (see TP_phyml). We will also provide a copy of the chromosomes' trees in `./data/Chromosome_trees`
+
+```{shinylive-r}
+#| standalone: true
+#| components: [editor, viewer]
+# We set up the analysis by providing the path to directory containing the trees and the name for the outputs and the results. For more information, see `?setupAstral`
+
 tree.dir = "./data/Chromosome_trees/"
 save.name = "./results/ClownfishAstralTree_Chrom"
 
@@ -43,32 +53,22 @@ setupAstral(genetree.folder = tree.dir,
             make.polytomy = TRUE,
             polytomy.limit = 10,
             overwrite = TRUE)
-```
+# Have a look at the resulting file to understand what `setupAstral`is doing. Once the needed files are prepared, we can run ASTRAL with the function `runAstral`.
 
-Have a look at the resulting file to understand what `setupAstral`is doing. Once the needed files are prepared, we can run ASTRAL with the function `runAstral`.
-
-```{shinylive-r}
-#| standalone: true
-#| components: [editor, viewer]
 runAstral(input.genetrees = save.name,
           output.name = save.name,
           astral.path = astral.path,
           astral.t = 2,
           quiet = FALSE,
           overwrite = TRUE)
-```
+# Open and have a look at the result of `runAstral` (`ClownfishAstralTree_Chrom_astral.tre`). 
+#
+# **Q.What is the information annotated at each node?** See the documentation in [ASTRAL github](https://github.com/smirarab/ASTRAL/blob/master/astral-tutorial.md#extensive-branch-annotations) for help.
 
-Open and have a look at the result of `runAstral` (`ClownfishAstralTree_Chrom_astral.tre`). 
+# > q1, q2, q3 represents the support of each quartet. q1 is the support for the main topology and q2/q3 are support for the two other alternatives. f1,f2,f3 represents the number of times each topology appears in the different gene trees. pp1, pp2, pp3 represents the posteriior probability of the branch being in present in the tree. The posterior probability is different from the frequency as it takes into account other frequencies as well. It means that quartets the are 50/50 will both have a low posterior probability. QC represents the number of quartets defined around a branch. Internal branches will represent more quartets that terminal banches. EN is the effective number of genes for a branch. In the case we are missing taxa in alternative gene trees, the number of genes considered might vary between branches.
 
-**Q.What is the information annotated at each node?** See the documentation in [ASTRAL github](https://github.com/smirarab/ASTRAL/blob/master/astral-tutorial.md#extensive-branch-annotations) for help.
+# We can then import the result of ASTRAL into the AstralPlane format and plot the resulting tree. We root the tree using *P.biaculeatus* as outgroup.
 
-> q1, q2, q3 represents the support of each quartet. q1 is the support for the main topology and q2/q3 are support for the two other alternatives. f1,f2,f3 represents the number of times each topology appears in the different gene trees. pp1, pp2, pp3 represents the posteriior probability of the branch being in present in the tree. The posterior probability is different from the frequency as it takes into account other frequencies as well. It means that quartets the are 50/50 will both have a low posterior probability. QC represents the number of quartets defined around a branch. Internal branches will represent more quartets that terminal banches. EN is the effective number of genes for a branch. In the case we are missing taxa in alternative gene trees, the number of genes considered might vary between branches.
-
-We can then import the result of ASTRAL into the AstralPlane format and plot the resulting tree. We root the tree using *P.biaculeatus* as outgroup.
-
-```{shinylive-r}
-#| standalone: true
-#| components: [editor, viewer]
 outgroups = "P.biaculeatus"
 astral.data = createAstralPlane(astral.tree = save.name,
                                 outgroups = outgroups,
@@ -89,7 +89,12 @@ nodelabels(text = round(astral.data@nodeData$pp1,2),
 
 **Q. Have a look at the obtained tree. What do the branch lengths represent?**
 
-> Branch lengths represent an estimation of coalescence. As such they can be uesd as a measure of discordance between gene trees. Short branches illustrate recent coalescence between species that caused the spread of genes between lineages.
+```{shinylive-r}
+#| standalone: true
+#| components: [editor, viewer]
+# > Branch lengths represent an estimation of coalescence. As such they can be uesd as a measure of discordance between gene trees. Short branches illustrate recent coalescence between species that caused the spread of genes between lineages.
+
+```
 
 Above, we estimated the species tree using ASTRAL and the 6 chromosomes trees. However, ASTRAL needs in reality more gene trees to be able to accurately estimate the species tree. Indeed, the following warning message is printed when running the program outside nuvolos. 
 
@@ -129,17 +134,27 @@ nodelabels(text = round(astral.data@nodeData$pp1,2),
 
 **Q. What differences can you see between the species tree obtained with these 300 gene trees and the one obtained above with only 6 chromosomal trees?**
 
-> The main difference between the trees is that the 300 gene trees have more support (all the nodes are 1) vs. the tree with the 6 chromosomal trees which the nodes have some branches with low support from 0.46. (See the ephippium clade)
+```{shinylive-r}
+#| standalone: true
+#| components: [editor, viewer]
+# > The main difference between the trees is that the 300 gene trees have more support (all the nodes are 1) vs. the tree with the 6 chromosomal trees which the nodes have some branches with low support from 0.46. (See the ephippium clade)
+
+```
 
 ### Part 2. StarBEAST2
 
-We will use a full Bayesian framework for species tree estimation. The
-statistical approach is called BEAST2 (see [Heled and
-Drummond, 2010; Mol Biol Evol](https://doi.org/10.1093/molbev/msp274)).  We
-will infer the species tree of clownfish that is most probable given the
-multi-locus sequence data available from last practical (alignments of chromosomes 02, 08, 10, 18, 22 and the mitochondrial DNA, for a total of six loci).
+```{shinylive-r}
+#| standalone: true
+#| components: [editor, viewer]
+# We will use a full Bayesian framework for species tree estimation. The
+# statistical approach is called BEAST2 (see [Heled and
+# Drummond, 2010; Mol Biol Evol](https://doi.org/10.1093/molbev/msp274)).  We
+# will infer the species tree of clownfish that is most probable given the
+# multi-locus sequence data available from last practical (alignments of chromosomes 02, 08, 10, 18, 22 and the mitochondrial DNA, for a total of six loci).
+#
+# For more up to date information, check out the github: https://github.com/genomescale/starbeast2
 
-For more up to date information, check out the github: https://github.com/genomescale/starbeast2
+```
 
 ### Option 1. I want to do the practical with a graphical interface, on my computer (but I have to install Beast)
 
@@ -222,7 +237,12 @@ If the MCMC run looks fine, summarize the sample of plausible trees using the so
 
 -   Which gene trees are incongruent with the species tree?
 
-> See answers below, after Option 2
+```{shinylive-r}
+#| standalone: true
+#| components: [editor, viewer]
+# > See answers below, after Option 2
+
+```
 
 ###  Option 2. I want to do the pratical in command line, on nuvolos
 
@@ -231,6 +251,10 @@ We first just check that beast is installed, and which version. Then we add the 
 ```{shinylive-r}
 #| standalone: true
 #| components: [editor, viewer]
+webr::install.packages(c("ape", "phangorn", "phytools"))
+library(ape)
+library(phangorn)
+library(phytools)
 options(repr.plot.width=16, repr.plot.height=8)
 
 # exec_shell is a function that will be used to execute a shell command
@@ -240,108 +264,94 @@ exec_shell("beast -version")
 #exec_shell("packagemanager -add StarBEAST2")
 #exec_shell("packagemanager -add starbeast2")
 
-```
+# Unfortunately, the software `BEAUti` necessary to the generate the configuration input file requires a graphical interface, and thus cannot run on nuvolos.
+# We have already created this file `data/clownfish.xml`, open the file as a text file to see what it contains.
+# See the section [Setting up and running the analyses](#Setting-up-and-running-the-analyses) in option 2 to see how this file has been generated with `BEAUti`.
+#
+#
+# Run beast with the file `data/clownfish.xml`, you can make test in the terminal (`File` $\rightarrow$ `New` $\rightarrow$ `Terminal`) before pasting the final command in the Jupyter Notebook.
+#
+# The help messag for beast should be the following:
 
-Unfortunately, the software `BEAUti` necessary to the generate the configuration input file requires a graphical interface, and thus cannot run on nuvolos.
-We have already created this file `data/clownfish.xml`, open the file as a text file to see what it contains.
-See the section [Setting up and running the analyses](#Setting-up-and-running-the-analyses) in option 2 to see how this file has been generated with `BEAUti`.
+# ```
+# Usage: beast [-window] [-options] [-working] [-seed] [-prefix <PREFIX>] [-statefile <STATEFILE>] [-overwrite] [-resume] [-validate] [-errors <i>] [-threads <i>] [-java] [-noerr] [-loglevel <LEVEL>] [-instances <i>] [-beagle] [-beagle_info] [-beagle_order <order>] [-beagle_CPU] [-beagle_GPU] [-beagle_SSE] [-beagle_single] [-beagle_double] [-beagle_scaling <default|none|dynamic|always>] [-help] [-version] [-strictversions] [-D <DEFINITIONS>] [-DF <DEFINITIONFILE>] [-DFout <DEFINITIONRESULTFILE>] [-sampleFromPrior] [<input-file-name>]
+#     -window Provide a console window
+#     -options Display an options dialog
+#     -working Change working directory to input file's directory
+#     -seed Specify a random number generator seed
+#     -prefix Specify a prefix for all output log filenames
+#     -statefile Specify the filename for storing/restoring the state
+#     -overwrite Allow overwriting of log files
+#     -resume Allow appending of log files
+#     -validate Parse the XML, but do not run -- useful for debugging XML
+#     -errors Specify maximum number of numerical errors before stopping
+#     -threads The number of computational threads to use (default 1), -1 for number of cores
+#     -java Use Java only, no native implementations
+#     -noerr Suppress all output to standard error
+#     -loglevel error,warning,info,debug,trace
+#     -instances divide site patterns amongst number of threads (use with -threads option)
+#     -beagle Use beagle library if available
+#     -beagle_info BEAGLE: show information on available resources
+#     -beagle_order BEAGLE: set order of resource use
+#     -beagle_CPU BEAGLE: use CPU instance
+#     -beagle_GPU BEAGLE: use GPU instance if available
+#     -beagle_SSE BEAGLE: use SSE extensions if available
+#     -beagle_single BEAGLE: use single precision if available
+#     -beagle_double BEAGLE: use double precision if available
+#     -beagle_scaling BEAGLE: specify scaling scheme to use
+#     -help Print this information and stop
+#     -version Print version and stop
+#     -strictversions Use only package versions as specified in the 'required' attribute
+#     -D attribute-value pairs to be replaced in the XML, e.g., -D "arg1=10,arg2=20"
+#     -DF as -D, but attribute-value pairs defined in file in JSON format
+#     -DFout BEAST XML file written when -DF option is used
+#     -sampleFromPrior samples from prior for MCMC analysis (by adding sampleFromPrior="true" in the first run element)
+#
+#   Example: beast test.xml
+#   Example: beast -window test.xml
+#   Example: beast -help
+# ```
 
+# <span style="color:red">**Note: For the length of the TP, we've edited the number of iterations (MCMC runs) to 5 million but if you're running on your data, this should run for longer until it converges.**
 
-Run beast with the file `data/clownfish.xml`, you can make test in the terminal (`File` $\rightarrow$ `New` $\rightarrow$ `Terminal`) before pasting the final command in the Jupyter Notebook.
+# ### Running BEAST takes time (approx 30 min), do NOT refresh the kernel otherwise you will lose EVERYTHING.
 
-The help messag for beast should be the following:
-
-```
-Usage: beast [-window] [-options] [-working] [-seed] [-prefix <PREFIX>] [-statefile <STATEFILE>] [-overwrite] [-resume] [-validate] [-errors <i>] [-threads <i>] [-java] [-noerr] [-loglevel <LEVEL>] [-instances <i>] [-beagle] [-beagle_info] [-beagle_order <order>] [-beagle_CPU] [-beagle_GPU] [-beagle_SSE] [-beagle_single] [-beagle_double] [-beagle_scaling <default|none|dynamic|always>] [-help] [-version] [-strictversions] [-D <DEFINITIONS>] [-DF <DEFINITIONFILE>] [-DFout <DEFINITIONRESULTFILE>] [-sampleFromPrior] [<input-file-name>]
-    -window Provide a console window
-    -options Display an options dialog
-    -working Change working directory to input file's directory
-    -seed Specify a random number generator seed
-    -prefix Specify a prefix for all output log filenames
-    -statefile Specify the filename for storing/restoring the state
-    -overwrite Allow overwriting of log files
-    -resume Allow appending of log files
-    -validate Parse the XML, but do not run -- useful for debugging XML
-    -errors Specify maximum number of numerical errors before stopping
-    -threads The number of computational threads to use (default 1), -1 for number of cores
-    -java Use Java only, no native implementations
-    -noerr Suppress all output to standard error
-    -loglevel error,warning,info,debug,trace
-    -instances divide site patterns amongst number of threads (use with -threads option)
-    -beagle Use beagle library if available
-    -beagle_info BEAGLE: show information on available resources
-    -beagle_order BEAGLE: set order of resource use
-    -beagle_CPU BEAGLE: use CPU instance
-    -beagle_GPU BEAGLE: use GPU instance if available
-    -beagle_SSE BEAGLE: use SSE extensions if available
-    -beagle_single BEAGLE: use single precision if available
-    -beagle_double BEAGLE: use double precision if available
-    -beagle_scaling BEAGLE: specify scaling scheme to use
-    -help Print this information and stop
-    -version Print version and stop
-    -strictversions Use only package versions as specified in the 'required' attribute
-    -D attribute-value pairs to be replaced in the XML, e.g., -D "arg1=10,arg2=20"
-    -DF as -D, but attribute-value pairs defined in file in JSON format
-    -DFout BEAST XML file written when -DF option is used
-    -sampleFromPrior samples from prior for MCMC analysis (by adding sampleFromPrior="true" in the first run element)
-
-  Example: beast test.xml
-  Example: beast -window test.xml
-  Example: beast -help
-```
-
-<span style="color:red">**Note: For the length of the TP, we've edited the number of iterations (MCMC runs) to 5 million but if you're running on your data, this should run for longer until it converges.**
-
-### Running BEAST takes time (approx 30 min), do NOT refresh the kernel otherwise you will lose EVERYTHING.
-
-```{shinylive-r}
-#| standalone: true
-#| components: [editor, viewer]
 exec_shell("beast -prefix results/ data/clownfish.xml")
-```
+# Summarize the sample of plausible trees using the software `treeannotator`, see the documentation [here](https://beast.community/treeannotator).
+#
+# 1. Set the burnin to 10%.
+#
+# 2. Set the posterior probability limit to 0.5 (we don't want clades that appear in less than 50% of the trees)
+#
+# 3. Select the `Maximum clade credibility tree` and `Median heights` for node heights.
+#
+# 4. Use the species trees as input.
+#
+# 5. Visualize the resulting species tree as seen in the first practical.
+#
+# 6. Do the same for each of the gene trees.
+#
+# The help message for treeannotator is the following:
 
-Summarize the sample of plausible trees using the software `treeannotator`, see the documentation [here](https://beast.community/treeannotator).
+# ```
+# Usage: treeannotator [-heights <keep|median|mean|ca>] [-burnin <i>] [-b <i>] [-limit <r>] [-target <target_file_name>] [-help] [-forceDiscrete] [-lowMem] [-hpd2D <r>] [-nohpd2D] [-noSA] <input-file-name> [<output-file-name>]
+#     -heights one of 'ca' (default), 'median', 'mean' or 'keep'
+#     -burnin the percentage of states to be considered as 'burn-in'
+#     -b the percentage of states to be considered as 'burn-in'
+#     -limit the minimum posterior probability for a node to be annotated
+#     -target specifies a user target tree to be annotated
+#     -help option to print this message
+#     -forceDiscrete forces integer traits to be treated as discrete traits.
+#     -lowMem use less memory, which is a bit slower.
+#     -hpd2D the HPD interval to be used for the bivariate traits
+#     -nohpd2D suppress calculation of HPD intervals for the bivariate traits
+#     -noSA interpret the tree set as begin from a not being from a sampled ancestor analysis, even if there are zero branch lengths in the tree set
+#
+#   Example: treeannotator test.trees out.txt
+#   Example: treeannotator -burnin 10 -heights mean test.trees out.txt
+#   Example: treeannotator -burnin 20 -target map.tree test.trees out.txt
+# ```
 
-1. Set the burnin to 10%.
-
-2. Set the posterior probability limit to 0.5 (we don't want clades that appear in less than 50% of the trees)
-
-3. Select the `Maximum clade credibility tree` and `Median heights` for node heights.
-
-4. Use the species trees as input.
-
-5. Visualize the resulting species tree as seen in the first practical.
-
-6. Do the same for each of the gene trees.
-
-The help message for treeannotator is the following:
-
-```
-Usage: treeannotator [-heights <keep|median|mean|ca>] [-burnin <i>] [-b <i>] [-limit <r>] [-target <target_file_name>] [-help] [-forceDiscrete] [-lowMem] [-hpd2D <r>] [-nohpd2D] [-noSA] <input-file-name> [<output-file-name>]
-    -heights one of 'ca' (default), 'median', 'mean' or 'keep'
-    -burnin the percentage of states to be considered as 'burn-in'
-    -b the percentage of states to be considered as 'burn-in'
-    -limit the minimum posterior probability for a node to be annotated
-    -target specifies a user target tree to be annotated
-    -help option to print this message
-    -forceDiscrete forces integer traits to be treated as discrete traits.
-    -lowMem use less memory, which is a bit slower.
-    -hpd2D the HPD interval to be used for the bivariate traits
-    -nohpd2D suppress calculation of HPD intervals for the bivariate traits
-    -noSA interpret the tree set as begin from a not being from a sampled ancestor analysis, even if there are zero branch lengths in the tree set
-
-  Example: treeannotator test.trees out.txt
-  Example: treeannotator -burnin 10 -heights mean test.trees out.txt
-  Example: treeannotator -burnin 20 -target map.tree test.trees out.txt
-```
-
-```{shinylive-r}
-#| standalone: true
-#| components: [editor, viewer]
-webr::install.packages(c("ape", "phangorn", "phytools"))
-library(ape)
-library(phangorn)
-library(phytools)
 exec_shell("treeannotator -burnin 10 -heights median -limit 0.5 results/species.trees results/species.tree")
 exec_shell("treeannotator -burnin 10 -heights median -limit 0.5 results/clownfish_chr02.trees results/clownfish_chr02.tree")
 exec_shell("treeannotator -burnin 10 -heights median -limit 0.5 results/clownfish_chr08.trees results/clownfish_chr08.tree")
@@ -358,20 +368,15 @@ sp_tr <- read.nexus("results/species.tree")
 sp_tr$tip.label <- sapply(sp_tr$tip.label, rename_species)
 sp_tr<-root(sp_tr, c("P.biaculeatus","A.percula","A.ocellaris"), resolve.root=T)
 plot(sp_tr, show.node.label=TRUE)
-```
+# ### Questions
+# -    Is the species obtained by `BEAST2` the same as the `PhyML` trees? Why?
+#
+# -    Is the species obtained by `BEAST2` the same as the `ASTRAL` tree? Why?
+#
+# -   Which gene trees are incongruent with the species tree?
+#
+# > See answers to all questions after the plots
 
-### Questions
--    Is the species obtained by `BEAST2` the same as the `PhyML` trees? Why?
-
--    Is the species obtained by `BEAST2` the same as the `ASTRAL` tree? Why?
-
--   Which gene trees are incongruent with the species tree?
-
-> See answers to all questions after the plots
-
-```{shinylive-r}
-#| standalone: true
-#| components: [editor, viewer]
 chr02_tr <- read.nexus("results/clownfish_chr02.tree")
 chr02_tr<-root(chr02_tr, c("P.biaculeatus","A.percula","A.ocellaris"), resolve.root=T)
 plot(cophylo(sp_tr, chr02_tr))
@@ -394,6 +399,11 @@ plot(cophylo(sp_tr, mtdna_tr))
 
 > There are discrepancies between some phyml trees and the beast tree regarding the topologies. The phyml trees are gene trees and represent the phylogenetic relationship between species according to each chromosome while the beast tree represents the species tree from concatenated sequences. Branch length are different between all trees. Branch length estimation are done on different datasets and are not expressed with the same unit (Substitutions in phyml and coalescent unit in Starbeast).
 
-> There are discrepancies between the ASTRAL and the BEAST tree as well. We see that in the ASTRAL tree, *A. barberi* is basal to *A. frenatus* and *A. ephippium*; the *A. tricinctus*/*A. clarkii* clade is basal to the previously mentioned clade; The *A. nigripes*/*A. Chagosensis* clade is basal to the Indian Ocean clade. We will need to check the posterior support for those nodes from the StarBeast runs
+```{shinylive-r}
+#| standalone: true
+#| components: [editor, viewer]
+# > There are discrepancies between the ASTRAL and the BEAST tree as well. We see that in the ASTRAL tree, *A. barberi* is basal to *A. frenatus* and *A. ephippium*; the *A. tricinctus*/*A. clarkii* clade is basal to the previously mentioned clade; The *A. nigripes*/*A. Chagosensis* clade is basal to the Indian Ocean clade. We will need to check the posterior support for those nodes from the StarBeast runs
+
+```
 
 > We observe that trees based on chromosome 18, 2 and 22 are concordant with the beast species tree. However, chromosome 10 8 and mitochondrial DNA give discordant trees.
