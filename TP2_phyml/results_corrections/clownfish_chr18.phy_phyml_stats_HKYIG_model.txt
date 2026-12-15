@@ -1,0 +1,48 @@
+
+ oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo
+                                  ---  PhyML 3.3.20200621  ---                                             
+                              http://www.atgc-montpellier.fr/phyml                                          
+                             Copyright CNRS - Universite Montpellier                                 
+ oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo
+
+. Sequence filename: 			clownfish_chr18.phy
+. Data set: 				#1
+. Initial tree: 			BioNJ
+. Model of nucleotides substitution: 	HKY85
+. Number of taxa: 			28
+. Log-likelihood: 			-39525.96623
+. Unconstrained log-likelihood: 	-32901.04229
+. Composite log-likelihood: 		-580973.00788
+. Parsimony: 				2978
+. Tree size: 				0.25775
+. Discrete gamma model: 		Yes
+  - Number of classes: 			4
+  - Gamma shape parameter: 		0.650
+  - Relative rate in class 1: 		0.06347 [freq=0.250000] 		
+  - Relative rate in class 2: 		0.33873 [freq=0.250000] 		
+  - Relative rate in class 3: 		0.90464 [freq=0.250000] 		
+  - Relative rate in class 4: 		2.69316 [freq=0.250000] 		
+. Proportion of invariant: 		0.821
+. Transition/transversion ratio: 	3.430039
+. Nucleotides frequencies:
+  - f(A)=  0.27571
+  - f(C)=  0.23143
+  - f(G)=  0.23083
+  - f(T)=  0.26203
+
+. Run ID:				HKYIG_model
+. Random seed:				1651145839
+. Subtree patterns aliasing:		no
+. Version:				3.3.20200621
+. Time used:				0h0m26s (26 seconds)
+
+ oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo
+ Suggested citations:
+ S. Guindon, JF. Dufayard, V. Lefort, M. Anisimova, W. Hordijk, O. Gascuel
+ "New algorithms and methods to estimate maximum-likelihood phylogenies: assessing the performance of PhyML 3.0."
+ Systematic Biology. 2010. 59(3):307-321.
+
+ S. Guindon & O. Gascuel
+ "A simple, fast, and accurate algorithm to estimate large phylogenies by maximum likelihood"
+ Systematic Biology. 2003. 52(5):696-704.
+ oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo

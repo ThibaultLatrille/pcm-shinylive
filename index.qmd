@@ -1,0 +1,22 @@
+---
+title: "PCM — Phylogenetic Comparative Methods"
+format:
+  html:
+    theme: cosmo
+---
+
+This site runs the **Master PCM 2027** practicals (TP1–TP5) directly in your browser
+with [Shinylive](https://shinylive.io/r/) (R compiled to WebAssembly via
+[webR](https://docs.r-wasm.org/webr/latest/)) — no installation, no server.
+
+- **TP1** — [student](tp1.qmd) / [correction](tp1-correction.qmd): R for comparative analyses (PCM basics)
+- **TP2** — [student](tp2.qmd) / [correction](tp2-correction.qmd): phyml (*needs the local `phyml` binary for the tree-search steps*)
+- **TP3** — [student](tp3.qmd) / [correction](tp3-correction.qmd): species trees
+- **TP4** — [student](tp4.qmd) / [correction](tp4-correction.qmd): selection (PAML/ASTRAL steps need local tools)
+- **TP5** — [student](tp5.qmd) / [correction](tp5-correction.qmd): dating (ASTRAL steps need local tools)
+
+Each page embeds runnable R code blocks (editor + output). R packages are installed
+on the fly from the webR package repository. Steps that call external binaries
+(`phyml`, PAML, ASTRAL/Java) cannot run in a browser — run those locally in R/RStudio.
+
+Files you work with are stored in your browser only; nothing is uploaded anywhere.

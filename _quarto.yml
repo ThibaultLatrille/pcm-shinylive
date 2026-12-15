@@ -1,0 +1,28 @@
+project:
+  type: website
+  output-dir: _site
+
+website:
+  title: "PCM — Phylogenetic Comparative Methods (browser edition)"
+  navbar:
+    left:
+      - index.qmd
+      - tp1.qmd
+      - tp2.qmd
+      - tp3.qmd
+      - tp4.qmd
+      - tp5.qmd
+    right:
+      - text: "Corrections"
+        menu:
+          - tp1-correction.qmd
+          - tp2-correction.qmd
+          - tp3-correction.qmd
+          - tp4-correction.qmd
+          - tp5-correction.qmd
+
+format:
+  html:
+    theme: cosmo
+filters:
+  - shinylive

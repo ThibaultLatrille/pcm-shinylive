@@ -1,0 +1,930 @@
+---
+title: "PCM TP1 — correction"
+format:
+  html:
+    theme: cosmo
+---
+
+**Execute this cell before any work:**
+
+```{shinylive-r}
+#| standalone: true
+#| components: [editor, viewer]
+options(repr.plot.width=16, repr.plot.height=10)
+setwd("TP1_PCM")
+```
+
+# Using R for comparative analyses
+
+This practical is meant to be a tutorial for analyses to test macroevolutionary hypotheses based on phylogenetic trees. It is entirely done in R, which is nowadays, the best framework to do that. We will start with a short introduction on how to manipulate trees in R. For a full description, look at the books  
+ - **Analysis of phylogenetics and evolution with R** of Emmanuel Paradis (Springer, Use R! series, 2006).
+ - **Phylogenetic Comparative Methods in R** of Liam Revell and Luke Harmon (Princeton University Press, 2022).
+
+In this practical, different functions are shown and explained. Your job is to try the different examples but also to look at the help for the functions and try for yourself the different options available. The goal is that **you** ask questions to the assistant to understand the analyses and the underlying ideas of the methods.
+
+First of all, to do anything about phylogenetics in R, load the `ape` library. You will also need the `nlme` and `phytools` package for some functions.
+
+```{shinylive-r}
+#| standalone: true
+#| components: [editor, viewer]
+webr::install.packages(c("ape", "nlme", "phytools"))
+library(ape)
+library(nlme)
+library(phytools)
+library(ape)
+library(nlme)
+library(phytools)
+```
+
+## I. Manipulating phylogenetic trees in R (First part 16/03/2026)
+We will start by a short description of several very useful commands in R. The package ape has two functions
+to read trees in Newick and NEXUS formats: read.tree() and read.nexus().
+
+### I.1. Opening trees
+
+```{shinylive-r}
+#| standalone: true
+#| components: [editor, viewer]
+## The full tree of mammals is in nexus format
+mammal_phy <- read.nexus("data/mammals.nex")
+
+## The tree of rorquals is in newick format
+rorqual_phy <- read.tree("data/balaenopteridae.tre")
+```
+
+Reviewing the help page for `plot.phylo` suggests that we can visualize our phylogenies in R in a remarkably large number of different ways:
+
+```{shinylive-r}
+#| standalone: true
+#| components: [editor, viewer]
+plot(rorqual_phy)
+nodelabels()
+tiplabels()
+mtext("(a)",line=1,adj=0)
+plot(rorqual_phy,type="cladogram")
+mtext("(b)",line=1,adj=0)
+plot(unroot(rorqual_phy),type="unrooted",lab4ut="axial")
+mtext("(c)",line=1,adj=0)
+```
+
+These functions ignore all white spaces and new lines in the tree file. The later may contain several trees
+that are all read and it will return a list of objects of class phylo. 
+
+### I.2. The tree object in R
+
+When we read a phylogeny in R, we create a list of class `phylo` with elements tip.label, edge and edge.length. Look at these different elements for the object rorqual_phy and try to
+understand the logic behind this structure.
+
+```{shinylive-r}
+#| standalone: true
+#| components: [editor, viewer]
+rorqual_phy
+str(rorqual_phy)
+```
+
+Nodes are numbered starting from the tips, then with the root node and finally descending internal nodes as shown below:
+
+```{shinylive-r}
+#| standalone: true
+#| components: [editor, viewer]
+webr::install.packages(c("phytools"))
+library(phytools)
+library(phytools)
+plotTree(rorqual_phy,offset=1,type="cladogram")
+labelnodes(1:(Ntip(rorqual_phy)+rorqual_phy$Nnode),
+1:(Ntip(rorqual_phy)+rorqual_phy$Nnode), interactive=FALSE,cex=0.8)
+1:(Ntip(rorqual_phy)+rorqual_phy$Nnode)
+```
+
+**Q. What are the lengths of the branches connecting nodes 9 - 10 and node 14 -  _Balaenoptera omurai_?**
+
+```{shinylive-r}
+#| standalone: true
+#| components: [editor, viewer]
+## find edge that lead to node 10
+e9_10 <- which(rorqual_phy$edge[,2] == 10)
+## find edge that lead to Balaenoptera omurai
+e_omurai <- which(rorqual_phy$edge[,2] == which(rorqual_phy$tip.label == "Balaenoptera_omurai"))
+## find corresponding branch lengths
+rorqual_phy$edge.length[c(e9_10, e_omurai)]
+```
+
+> branch connecting 9 and 10 is of length 3.498
+>
+> branch connecting 14 and _Balaenoptera omurai_ is of length 1.419
+>
+> $edge is a two column matrix giving the index of the ancestral and descendant nodes for each branch. Each row represents a branch, the first column represents ancestral nodes and the second column represents descendant nodes.
+>
+> $edge.length is a vector giving the length of each branch. It is ordered the same way as $edge.
+
+### I.3. Manipulating trees
+
+The function `drop.tip()` removes one or several tips from a tree. The former are specified either by
+their labels or their positions (indices) in the vector tip.label. By default, the terminal branches and the
+corresponding internal ones are removed. 
+
+The function `write.tree()` prints a phylogentic tree in the newick format. It can be used to export a tree file.
+
+```{shinylive-r}
+#| standalone: true
+#| components: [editor, viewer]
+write.tree(drop.tip(rorqual_phy, c("Balaenoptera_acutorostrata", "Megaptera_novaeangliae")))
+write.tree(drop.tip(rorqual_phy, 1:2)) # same as above
+write.tree(drop.tip(rorqual_phy, 1:2, trim.internal = FALSE))
+```
+
+**Q. Open the Cetacean tree `cetacea.nex`. Remove the nodes Tasmacetus shepherdi and Mesoplodon peruvianus from the cetacean tree, remove the hanging node and plot the tree:**
+
+```{shinylive-r}
+#| standalone: true
+#| components: [editor, viewer]
+cetacea <- read.nexus("data/cetacea.nex")
+
+#?drop.tip
+cetacea_bis <- drop.tip(cetacea, c("Tasmacetus_shepherdi", "Mesoplodon_peruvianus"), trim.internal = TRUE) # if False it will keep the branches even if there is no more species
+
+plotTree(cetacea_bis, fsize = 0.7)
+labelnodes(1:(Ntip(cetacea_bis)+cetacea_bis$Nnode), 1:(Ntip(cetacea_bis)+cetacea_bis$Nnode), interactive=FALSE,cex=0.2)
+```
+
+The function `keep.tip()` removes from the tree tips that are not given in argument.
+
+The function `extract.clade()` can be used to extract a monophyletic clade from a tree.
+
+**Q.Using the modified Cetacean tree, get a phylogenetic tree with species from the genus Mesoplodon and Berardius using `keep.tip()` and plot the tree.**
+
+Tip: You can use the function `grep()` to match a pattern in `$tip.label`
+
+```{shinylive-r}
+#| standalone: true
+#| components: [editor, viewer]
+toMatch <- c("Mesoplodon|Berardius")
+cetacea_ter <- keep.tip(cetacea_bis, grep(toMatch,x=cetacea_bis$tip.label))
+
+plotTree(cetacea_ter, type = "cladogram", offset=1)
+labelnodes(1:(Ntip(cetacea_ter)+cetacea_ter$Nnode), 1:(Ntip(cetacea_ter)+cetacea_ter$Nnode), interactive=FALSE,cex=0.4)
+```
+
+**Q. Extract the phylogenetic tree with species from the genus Mesoplodon and Berardius using `extract.clade()` and plot the tree. Why is this tree different from the previous one?**
+
+Tip: You can use the function `getMRCA()` to find the node representing the most recent common ancestor of species from the genus Mesoplodon
+
+```{shinylive-r}
+#| standalone: true
+#| components: [editor, viewer]
+to_keep <-getMRCA(cetacea_bis, grep("Mesoplodon|Berardius", cetacea_bis$tip.label)) #96
+
+cetacea_4 <- extract.clade(cetacea_bis, to_keep)
+
+plot.phylo(cetacea_4)
+```
+
+> This tree is different from the previous one because with this last method we are searching for the last common 
+ancestor of two genus and so by this method we can keep other genus who are also descended from this common ancestor 
+>
+> Here it is the case for 3 genus _Hyperoodon_, _Indopacetus_, _Ziphius_.
+>
+> In other words, extract.clade keeps all the tips from a given node (here the most recent common ancestor of the species from the genus Mesoplodon and Berardius) and deletes all the other tips.
+
+The package `phytools` provides a set of graphical tools to plot phylogeentic trees as briefly showcased below:
+
+```{shinylive-r}
+#| standalone: true
+#| components: [editor, viewer]
+## Ploting the tree while coloring Ziphiidae
+plot(paintSubTree(cetacea_bis,99,"b","a", stem = T), type="fan",fsize=0.6,lwd=2, colors=setNames(c("gray","blue"),c("a","b")), ftype="i")
+## Adding an arc to highlight dolphins
+arc.cladelabels(cetacea_bis,"dolphins",143, 1.8,1.9,mark.node=FALSE,cex=2, col="darkgreen")
+## pointing an arrow to orcas
+add.arrow(cetacea_bis,tip="Orcinus_orca",arrl=10,col="red", offset=2)
+```
+
+## II Comparative methods - Discrete traits
+
+### II.1 Ancestral state reconstruction in *Cetacea*
+
+Here, we will study the activity cycle of _Cetaceans_. We want to know wheter the common ancestor of _Cetaceans_ was nocturnal or diurnal
+
+The data is based on ecological and life-history traits for 6263 mammalian species from Soria _et al_ (2021, https://doi.org/10.1002/ecy.3344).
+
+First, we load the data and have a look on how the activity cycle is distributed in the phylogeny
+
+We have to make sure the trait data matches the phylogenetic data
+
+```{shinylive-r}
+#| standalone: true
+#| components: [editor, viewer]
+webr::install.packages(c("geiger"))
+library(geiger)
+library(geiger)
+cetacea_phy <- read.nexus("data/cetacea.nex")
+cetacea_traits <- read.csv("data/cetacea_traits.csv", header = T, row.names = 1)
+name.check(cetacea_phy,cetacea_traits)
+cetacea_traits = cetacea_traits[cetacea_phy$tip.label,]
+## plot the tree & data
+activity_cycle<-setNames(factor(cetacea_traits$activity_cycle),rownames(cetacea_traits))
+cols<-setNames(c("salmon","lightblue"),levels(activity_cycle))
+
+plotTree.datamatrix(cetacea_phy,as.data.frame(activity_cycle), colors=list(cols),header=FALSE,fsize=0.7)
+## add legend
+legend("topright",legend=c("Crepuscular/Cathemeral", "Diurnal"),pch=22,pt.cex=1.5,pt.bg=cols,bty="n",cex=0.8)
+```
+
+Based on extant species data and the phylogenetic tree we want to get the character states of the common ancestors. If two sister clades have the same state, it is likely that the ancestor sared the same states. If descendants have a different states, there was a transition on way or the other. The number of transistions in the phylogenetic tree can give an idea of the rates of transistion between states.
+
+Most commonly, the estimation of ancestral character states for discretely valued traits uses a continuous-time Markov chain model defined by the matrix that represents the process of transitions between states, Q. Instead of merely fitting the parameters of the transition process to our data, we’ll simultaneously estimate both the matrix Q as well as the ancestral conditions at all the internal nodes of the tree.
+
+In undertaking ancestral state estimation for a discrete trait using maximum likelihood, the first thing we need to do is decide whether we want to do joint or marginal reconstruction.
+
+In *joint ancestral state reconstruction*, we ask which set of character values at _all the internal nodes_ maximizes the probability of obtaining the values for the character that we’ve observed at the tips of the tree, given our model.
+
+By contrast, in *marginal ancestral state reconstruction*, we imagine traversing the tree node by node.
+_At each node_, we ask which state has the highest likelihood, integrating over all possible states at all the other nodes of the phylogeny.
+Marginal ancestral state reconstruction is much more popular than joint reconstruction in phylogenetic comparative biology, because it is the type of reconstruction we should do if we want to make specific, probabilistic statements about the values at particular nodes of the tree. It is the one we are going to use here.
+
+**Marginal ancestral state reconstruction**
+
+This can also be done using the function `corHMM`:
+
+```{shinylive-r}
+#| standalone: true
+#| components: [editor, viewer]
+webr::install.packages(c("corHMM"))
+library(corHMM)
+library(corHMM)
+```
+
+For corHMM we need to first create a special data frame containing our species names and trait data. Not only that, but we must recode our character data in
+numerical integer format: 0, 1, 2, and so on.
+
+```{shinylive-r}
+#| standalone: true
+#| components: [editor, viewer]
+## create new data frame for corHMM
+activity_cycle <- setNames(factor(cetacea_traits$activity_cycle),rownames(cetacea_traits))
+cols<-setNames(c("salmon","lightblue"),levels(activity_cycle))
+cetacea_cycle<-data.frame(Genus_sp=rownames(cetacea_traits),cycle=as.numeric(cetacea_traits$activity_cycle))
+```
+
+We can test alternative model specification with corHMM. 
+The simplest model is the symmetric model where transition rates between states are equal either way. 
+We can specify which transition we estimate in the Q matrix by specifying the rate.mat argument.
+
+```{shinylive-r}
+#| standalone: true
+#| components: [editor, viewer]
+## first we fit the symmetric model (only one rate -> 1 estimated in the transition matrix)
+fit_marginal_sym <- corHMM(cetacea_phy,cetacea_cycle,node.states="marginal",rate.cat=1,rate.mat=matrix(c(NA,1,1,NA),2,2))
+
+## then we fit a more complex model (two rates -> 1,2 estimated in the transition matrix)
+fit_marginal <- corHMM(cetacea_phy,cetacea_cycle,node.states="marginal",rate.cat=1,rate.mat=matrix(c(NA,1,2,NA),2,2))
+```
+
+__Q: Compare the AIC values of each model. Which model is the best supported? Is there evidence for asymmetry in the transition rates?__
+
+```{shinylive-r}
+#| standalone: true
+#| components: [editor, viewer]
+# Difference in AIC between the simplest model and the more complex model. 
+# Complex model is supported if the difference in AIC exceeds 2.
+fit_marginal_sym$AIC - fit_marginal$AIC > 2
+```
+
+> The symmetric model is the best supported as it has the lowest AIC. 
+>
+> There is no evidence of asymmetry in the transition rates. Evolution towards a different activity cycle happens at the same rate either way based on present data.
+
+__Q: Choose the best model based on your AIC comparison__
+
+```{shinylive-r}
+#| standalone: true
+#| components: [editor, viewer]
+#best_fit <- fit_marginal
+best_fit <- fit_marginal_sym
+```
+
+It’s quite straightforward to overlay the posterior probabilities on the tree:
+
+```{shinylive-r}
+#| standalone: true
+#| components: [editor, viewer]
+plotTree.datamatrix(cetacea_phy,as.data.frame(activity_cycle), colors=list(cols),header=FALSE,fsize=0.7)
+## add legend
+legend("topright",legend=c("Crepuscular/Cathemeral", "Diurnal"),pch=22, pt.cex=1.5,pt.bg=cols,bty="n",cex=0.8)
+## add node labels showing marginal ancestral states
+nodelabels(pie=best_fit$states,piecol=cols, cex=0.5)
+```
+
+**Q. Is the cetacean ancestor a diurnal or a crepuscural species?**
+
+> Based on the Marginal ancestral state reconstruction method, we can say that the cetacean ancestor was either diurnal or crepuscular (similar probabiblity). Present data gives inconclusive results.
+
+### II.2 Stochastic character mapping
+
+Stochastic character mapping allows to reconstruct the history of a discrete character evolution on a phylogeny. More than just doing inferring the probable state at each node, the stochastic mapping approach “paints” the character states on the branches. It gives one probable evolutionary scenario of the character evolution.
+
+First, the program infers the rate matrix (**Q**) describing the instantaneous rates of changing from one state to another for a continuous- time Markov model. Then the most likely state is inferred at each node. The "paintings" are then calculated by drawing waiting times between state change from an exponential distribution with the rate being the diagonal elements of the model's **Q** matrix, conditioned on the current state. This procedure creates one realisation of the stochastic character mapping. To cope with the uncertainty in the character mappings, one would usually use many realisations in a phylogenetic comparative analysis.
+
+__Application to nucleotide evolution__
+
+By definition, a nucleotide at a given site can be seen as a discrete character that can take four different states (`A`,`T`,`C`,`G`). Changes in nucleotides in the evolutionary history of a clade can then be studied using phylogenetic comparative methods. 
+
+We will illustrate stochastic character mapping by studying the evolution of one nucleotide accross the cetacean tree.
+
+```{shinylive-r}
+#| standalone: true
+#| components: [editor, viewer]
+webr::install.packages(c("phytools"))
+library(phytools)
+library(phytools)
+## simulate evolution of a nucleotide
+# transition matrix
+Q <- matrix(0.01,4,4, dimnames = list(c("A","T", "C", "G"), c("A","T", "C", "G")))
+diag(Q)<- -0.03
+
+## sim.Mk simulates the evolution of a discrete trait along the phylogeny
+set.seed(5)
+nuc <- sim.Mk(cetacea_phy, Q)
+cols<-setNames(c("#d92916","#1873c3", "#23c223","#9e1d93"),c("A", "T", "C", "G"))
+plotTree.datamatrix(cetacea_phy,as.data.frame(nuc), colors=list(cols),header=FALSE,fsize=0.7)
+legend("topright",legend=c("A", "T", "C", "G"),pch=22, pt.cex=1.5,pt.bg=cols,bty="n",cex=0.8)
+
+
+## run simmap "ER" means we run an equal rates model
+maptree<-make.simmap(cetacea_phy,nuc,model="ER")
+## plot single stochastic map
+plot(maptree,cols,fsize=0.4,ftype="i",lwd=2,offset=0.4, ylim=c(-1,Ntip(cetacea_phy)))
+## add legend
+legend("topleft",legend=c("A", "T", "C", "G"),pch=22, pt.cex=1.5,pt.bg=cols,bty="n",cex=0.8)
+```
+
+As mentioned before, a stochastic mapping represents one possible evolutionary history. To integrate alternative scenarios, one should run several stochastic mappings. 
+
+This can be done with the `make.simmap()` function:
+
+```{shinylive-r}
+#| standalone: true
+#| components: [editor, viewer]
+mult_maptree<-make.simmap(cetacea_phy,nuc,model="ER", nsim = 10)
+plot(mult_maptree, cols)
+```
+
+### End of First part (16/03/2026)
+
+---
+
+## III. Comparative methods - Continuous traits (Second Part 23/03/2026)
+
+Many models have also been developped to study the evolution of a continuous trait along the phylogeny.
+
+### III.1 Testing Brownian motion evolution
+
+The Brownian motion (BM) process was the first model of evolution applied to comparative data Felsenstein (1985). It is a very simple stochastic model for continuous data (data which can take on any value fractional value, such as size, or mass or metabolic rate). BM assumes that at any point in time, the trait has some probability of increasing or decreasing in value (the probability is from a normal distribution, so there is equal probability of going up or down).
+
+Written as a stochastic differential equation,
+
+$$\text{d} X_t = \sigma \text{d} \mathcal{B}_t , $$
+
+expresses the amount of change in character $X$ over the course of a small increment in time: specifically, $\text{d} X_t$ is the infinitesimal change in the character $X$ over the infinitesimal interval from time $t$ to time $t + dt$. The term $\text{d} \mathcal{B}_t$ is “white noise”; that is, the random variables $\text{d} \mathcal{B}_t$ are independent and identically-distributed normal random variables, each with mean zero and variance proportional to $\sigma$. The parameter $\sigma$ thus measures the intensity of the random fluctuations in the evolutionary process. Applied to a phylogeny, the species are expected to covary in proportion to the amount of time they share in evolutionary history. That is, they have only been evolving independently since they diverged from their most recent common ancestor. It is this covariance that methods such as independent contrasts, phylogenetic GLS, and other methods which assume BM seek to correct for.
+
+To start off, let’s simulate a single instance of Brownian motion evolution for 100 generations of discrete time in which the variance of the diffusion process ($\sigma^2$) is equal to 0.01 per iteration of the process.
+
+```{shinylive-r}
+#| standalone: true
+#| components: [editor, viewer]
+# set values for time steps and sigma squared parameter
+t<-0:100
+sig2<-0.01
+## simulate a set of random changes
+x<-rnorm(n=length(t)-1,sd=sqrt(sig2))
+## compute their cumulative sum
+x<-c(0,cumsum(x))
+# create a plot
+plot(t,x,type="l",ylim=c(-2,2),bty="n",xlab="time",ylab="trait value",las=1,cex.axis=0.8)
+```
+
+We can similarly do a whole bunch of simulations like this at once, using the same
+conditions.
+
+```{shinylive-r}
+#| standalone: true
+#| components: [editor, viewer]
+# set number of simulations
+nsim<-100
+# create matrix of random normal deviates
+X<-matrix(rnorm(n=nsim*(length(t)-1),sd=sqrt(sig2)),nsim,length(t)-1)
+# calculate the cumulative sum of these deviates
+# this is now a simulation of Brownian motion
+X<-cbind(rep(0,nsim),t(apply(X,1,cumsum)))
+# plot the first one
+plot(t,X[1,],ylim=c(-2,2),type="l",bty="n",xlab="time",ylab="trait value",las=1,cex.axis=0.8)
+# plot the rest
+invisible(apply(X[2:nsim,],1,function(x,t) lines(t,x),t=t))
+```
+
+To understand how the Brownian process depends on $\sigma$, the instantaneous rate of the process, let’s see what happens when we use a value for the rate ($\sigma$) that is 10 times lower as the one we employed for our previous simulation
+
+**Q. Simulate the process as above, but with a rate that is 10 times lower. Is the result of simulations expected?**
+
+```{shinylive-r}
+#| standalone: true
+#| components: [editor, viewer]
+sig2<-0.001 #add a zero
+# set number of simulations
+nsim<-100
+# create matrix of random normal deviates
+X<-matrix(rnorm(n=nsim*(length(t)-1),sd=sqrt(sig2)),nsim,length(t)-1)
+# calculate the cumulative sum of these deviates
+# this is now a simulation of Brownian motion
+X<-cbind(rep(0,nsim),t(apply(X,1,cumsum)))
+# plot the first one
+plot(t,X[1,],ylim=c(-2,2),type="l",bty="n",xlab="time",ylab="trait value",las=1,cex.axis=0.8)
+# plot the rest
+invisible(apply(X[2:nsim,],1,function(x,t) lines(t,x),t=t))
+```
+
+> Yes, the sigma is a parameter that controls the intensity of the random variation around the mean of the trait value. A large $\sigma$ imply a huge variation around the mean trait value. Here we reduce the sigma so we end up with less variation.
+
+```{shinylive-r}
+#| standalone: true
+#| components: [editor, viewer]
+webr::install.packages(c("phytools"))
+library(phytools)
+## load phytools package
+library(phytools)
+## simulate a tree and Brownian evolution on that tree using simBMphylo
+object<-simBMphylo(n=6,t=100,sig2=0.01,fsize=0.8,cex.axis=0.6,cex.lab=0.8,las=1)
+```
+
+It is possible to compare the rate of character evolution between groups of species. The model that is used is called Brownian motion (BM). It describes how fast species diverge from each other in an amount of time. There is only one parameter to this model which is the variance ($\sigma^2$) in character value that is gained over time $t$. By using trees with a state  that is  mapped on the branches, it is possible to infer the rate of evolution ($\sigma^2$) of each putative group. The analysis will at the same time apply a simpler model where all species share the same rate of evolution. The two models can be compared in a likelihood ratio test or by using AIC values.
+
+**Practical example**
+
+```{shinylive-r}
+#| standalone: true
+#| components: [editor, viewer]
+webr::install.packages(c("geiger"))
+library(geiger)
+library(geiger)
+cetacea_phy <- read.nexus("data/cetacea.nex")
+cetacea_traits <- read.csv("data/cetacea_traits.csv", header = T, row.names = 1)
+cetacea_traits <- as.data.frame(cetacea_traits) #To push in correction?
+
+log_mass <- log(cetacea_traits$adult_mass_g)
+names(log_mass)<-rownames(cetacea_traits)
+fitBM_mass<-fitContinuous(cetacea_phy,log_mass)
+fitBM_mass$opt
+```
+
+Here `$sigsq` represents the estimated evolutionary rate of _Cetaceans_' `log(mass)` and `$z0` represents an estimated value for the `log(mass)` of the common ancestor of _Cetaceans_.
+
+### III.2 Testing selective constraint in trait evolution
+
+The Ornstein-Uhlenbeck model is a very useful model to assess complex patterns of evolution. For example, if we hypothesize that selection is acting on a particular morphological trait, then the Brownian motion model is unable to adequately describe such scenario as it allow to assess the rate of evolutionary change. The OU model, however, simultaneously estimate three parameters: the strength of selection, the optimal value towards which selection is pushing a trait value and a phylogenetic variance (e.g. rates of trait evolution).
+
+The Brownian motion model assumes that continuous characters could diverge indefinitely after divergence from the same values. A more realistic model would be one where characters are constrained to evolve around a given value. In the Ornstein–Uhlenbeck (OU) model, the quantity of character change along a short time interval $\text{d}t$ according to a general OU model is:
+$$
+  \text{d} X_t = -\alpha (X_t - \theta) \text{d}t + \text{d}\mathcal{B}_t
+$$
+where $\alpha$ controls the strength of character evolution towards the optimum value $\theta$, and $\mathcal{B}_t \sim \mathcal{N}(0, \sigma^2)$. If $\alpha = 0$, the OU model reduces to a Brownian motion model.
+
+```{shinylive-r}
+#| standalone: true
+#| components: [editor, viewer]
+log_mass <- log(cetacea_traits$adult_mass_g)
+names(log_mass)<-rownames(cetacea_traits)
+fitOU_mass<-fitContinuous(cetacea_phy,log_mass, model="OU")
+#?fitContinuous
+fitOU_mass$opt
+```
+
+Here `$alpha` represents the strentgh of attraction towards an evolutionary optimum  and `$z0` represents the evolutionary optimum of the clade
+
+**Q. Which model is favored? OU or BM?**
+
+> In this case, we obtain the same "lnL" likelihood, but one model (BM, less parameters) is 
+simpler than the other (OU). Indeed, we can see that the AIC is lower for the BM model, meaning that we should favor this model.
+
+**Q. (optional) Is body mass under selective constrain or neutral?**
+
+> As we saw before, the BM model is favored, so we can say that the body mass is under a neutral processus (no selective constrain).
+
+### III.3 Ancestral states reconstruction
+When estimating or reconstructing ancestral states, the objective is typically to estimate with some measure of confidence the condition of a hypothetical ancestral taxon in the past.
+
+If we’d like to estimate ancestral states for the internal nodes of our phylogeny, we’ll need to make some assumptions about the process under which we suppose that our character trait evolved on the tree.
+Although we could assume any of a range of different evolutionary models, by far the most widely used model for ancestral state reconstruction on the phylogeny for continuous traits is the Brownian motion.
+To estimate ancestral states under Brownian motion, our tactic will be to identify the set of states that maximize the likelihood.
+
+```{shinylive-r}
+#| standalone: true
+#| components: [editor, viewer]
+fit_log_mass<-fastAnc(cetacea_phy,log_mass,vars=TRUE,CI=TRUE)
+#head(fit_log_mass)
+## compute "contMap" object
+cetacea_contMap<-contMap(cetacea_phy,log_mass, plot=FALSE,lims=c(10,18))
+## change the color gradient to a custom gradient
+cetacea_contMap<-setMap(cetacea_contMap,c("salmon","lightblue","green"))
+## plot "contMap" object
+plot(cetacea_contMap,sig=2,fsize=c(0.8,0.8), lwd=c(2,3),leg.txt="log(mass)")
+errorbar.contMap(cetacea_contMap,lwd=5)
+```
+
+### III.4. Independent contrasts - Felsenstein’s worst-case scenario
+
+The independent contrasts method was introduced in a transformational paper published by Joseph Felsenstein (1985, https://www.doi.org/10.1086/284325). He illustrated why data points obtained from species related to one another by a phylogeny could not and should not be treated as independent from the point of view of traditional statistical analysis.
+
+**Felsenstein’s worst-case scenario**
+
+The following code illustrates Felsenstein’s worst-case scenario using simulated data.
+
+```{shinylive-r}
+#| standalone: true
+#| components: [editor, viewer]
+webr::install.packages(c("phytools"))
+library(phytools)
+## load packages
+library(phytools)
+## read in tree
+tree<-read.tree(text="((A,B,C,D,E,F,G,H,I,J,K,L,M),(N,O,P,Q,R,S,T,U,V,W,X,Y,Z));")
+## set branch lengths on the tree
+tree<-compute.brlen(tree,power=1.8)
+set.seed(1234)
+## simulate data, independently for x & y
+x<-fastBM(tree)
+y<-fastBM(tree)
+## plot the results with clades A & B labeled
+## split plotting area
+x
+y
+par(mfrow=c(1,2))
+## graph tree
+plotTree(tree,type="cladogram",ftype="off",
+mar=c(5.1,4.1,3.1,2.1),color="darkgray",
+xlim=c(0,1.3),ylim=c(1,Ntip(tree)))
+## add points at the tips of the tree to match those
+## on our scatterplot
+points(rep(1,13),1:13,pch=21,bg="blue",
+cex=1.2)
+points(rep(1,13),14:26,pch=22,bg="red",cex=1.2)
+## add clade labels to the tree
+cladelabels(tree,"A",node=28,offset=2)
+cladelabels(tree,"B",node=29,offset=2)
+mtext("(a)",line=1,adj=0,cex=1.5)
+## create scatterplot of x & y
+par(mar=c(5.1,4.1,3.1,2.1))
+plot(x,y,bty="n",las=1)
+points(x[1:13],y[1:13],pch=21,bg="blue",
+cex=1.2)
+points(x[14:26],y[14:26],pch=22,bg="red",cex=1.2)
+mtext("(b)",line=1,adj=0,cex=1.5)
+```
+
+What we see are two clades of equal size (A and B), each consisting of taxa closely related to one another but separated by a large distance from the root. When we simulate data independently for x and y, at first glance, these data appear to be correlated. Closer inspection, however, reveals that the apparent correlation stems entirely from divergence in both x and y along the long branches separating the two clades. 
+
+Prior to the foundational contribution of Felsenstein (1985), it would not have been uncommon to interpret a simple correlation between two variables as evidence that they had coevolved. What Felsenstein’s paper illustrated was that such a pattern can easily arise without any evolutionary relationship between traits other than the phylogenetic structure.
+
+**Q. Is the correlation between $x$ and $y$ statistically significant? Are $x$ and $y$ correlated?**
+
+```{shinylive-r}
+#| standalone: true
+#| components: [editor, viewer]
+cor.test(y,x)
+```
+
+> Based on this test, we can see that x and y are actually negatively correlated with a R^2= -0.6 and a p-val < 0.05.
+
+**Q. Is the correlation between $x_A$ and $y_A$ statistically significant? Are $x_A$ and $y_A$ correlated?**
+
+```{shinylive-r}
+#| standalone: true
+#| components: [editor, viewer]
+y_A <- y[1:13]
+x_A <- x[1:13]
+cor.test(y_A,x_A)
+```
+
+> Here there is no significant relationship (p-value = 0.5577) between y_A and x_A, so they are not correlated.
+
+**Q. Is the correlation between $x_B$ and $y_B$ statistically significant? Are $x_B$ and $y_B$ correlated?**
+
+```{shinylive-r}
+#| standalone: true
+#| components: [editor, viewer]
+y_B <- y[14:26]
+x_B <- x[14:26]
+cor.test(y_B,x_B)
+```
+
+> Here there is no significant relationship (p-value = 0.7943) between y_B and x_B, so they are not correlated.
+
+**Q. Is a correlation between two variables an evidence that they have coevolved?**
+
+> No. If we don't take the phylogeny into account, we can infer there is a correlation between two variables when in fact they have evolved independently.
+
+### III.5. Independent contrasts - Practical example in *Cetacea*
+
+Here, we will show the effect of not taking into account phylogenetic information when comparing characters between species.
+
+The data is based on ecological and life-history traits for 6263 mammalian species from Soria _et al_ (2021, https://doi.org/10.1002/ecy.3344).
+
+First, load the cetacean data and tree.
+
+We have to make sure that the ordering of the species in the data frame and in the tree are the same.
+
+```{shinylive-r}
+#| standalone: true
+#| components: [editor, viewer]
+webr::install.packages(c("geiger"))
+library(geiger)
+library(geiger)
+cetacea_phy <- read.nexus("data/cetacea.nex")
+cetacea_traits <- read.csv("data/cetacea_traits.csv", header = T, row.names = 1)
+name.check(cetacea_phy,cetacea_traits)
+cetacea_traits = cetacea_traits[cetacea_phy$tip.label,]
+```
+
+**Without taking into account evolutionary relationships**
+
+Without taking into account the phylogeny, you can analyse the age at first reproduction (`age_first_reproduction_d`) as a function of mass (`adult_mass_g`), where both must be log-transformed using a simple regression:
+
+```{shinylive-r}
+#| standalone: true
+#| components: [editor, viewer]
+model_1<-lm(log(cetacea_traits$age_first_reproduction_d)~log(adult_mass_g), data=cetacea_traits)
+summary(model_1)
+plot(log(cetacea_traits$age_first_reproduction_d)~log(adult_mass_g), data=cetacea_traits)
+abline(model_1, col = "blue")
+```
+
+So the regression of Y on X, not taking into account the phylogeny is significant. However, this analysis is not valid as your data points are not independent.
+
+**Taking into account evolutionary relationships**
+
+We thus need to take into account the evolutionary history some taxa have in common before being able to compare our two variables. For continuous variables, this can be done using the independent contrasts and is calculated in R by the function `pic()` (Felsenstein, 1985).
+
+```{shinylive-r}
+#| standalone: true
+#| components: [editor, viewer]
+pic_mass<-pic(log(cetacea_traits$adult_mass_g), cetacea_phy)
+pic_age<-pic(log(cetacea_traits$age_first_reproduction_d), cetacea_phy)
+model_2<-lm(pic_age~pic_mass + 0)
+summary(model_2)
+```
+
+**Q. Phylogenetic independent constrast is an algorithm used to force phylogenetic independance between data points. Look at the plot below (pic.logmass in red and logmass in blue for rorquals) and describe the PIC algorithm. Why are PIC values independent?**
+
+```{shinylive-r}
+#| standalone: true
+#| components: [editor, viewer]
+logmass_r <- log(cetacea_traits[rorqual_phy$tip.label,"adult_mass_g"])
+pic_logmass_r <- pic(logmass_r, rorqual_phy)
+plotTree(rorqual_phy,offset=2, type = "cladogram")
+labelnodes(round(logmass_r,2), 1:Ntip(rorqual_phy), interactive=FALSE,cex=0.8, bg = "lightblue")
+labelnodes(round(pic_logmass_r,2), 1:rorqual_phy$Nnode+Ntip(rorqual_phy), interactive=FALSE,cex=0.8, bg = "salmon")
+```
+
+> The PIC algorithm is a method for controlling a continous trait by the phylogeny. In the plot, the blue points are not independent because of the evolutionary history of this species, the species could share similar values only because they are close to each other in the tree (only because of the phylogeny structure). In other words, the blue values on the graph are not independent which is a problem for regression models.
+
+> So, with the PIC method we can take into account this co-variation by calculating the difference between two points and standardize them by the branch length. The PIC values (in red) are then no longer dependent on the phylogeny and can be used in an regression model.
+
+```{shinylive-r}
+#| standalone: true
+#| components: [editor, viewer]
+## Regression of independant contrasts
+plot(pic_age~pic_mass)
+abline(model_2, col = "red")
+```
+
+**Q. Do we lose the statistical association?**
+
+>Actually no, after controlling for the phylogeny we still have a statiscal association between the age and the mass (p-value: 0.01136 < 0.05).
+>On average, in *Cetaceans* being a big species = having a long life :)
+
+### II.5 Phylogenetic GLS
+
+It is possible to perform a GLS (generalized least-squares) while assuming that the response variable has non-independent residues $\epsilon_{ij}$, whose covariance structure is represented by the phylogenetic tree. As in any GLS, you fit the following model:
+
+$$y_{ij} = \beta X_i + \epsilon_{ij}$$
+
+
+Phylogenetic generalized least-squares use a particular matrix of variance-covariance that obtained with the function `vcv.phylo()`
+
+**Q. Calculate the covariance matrix of the rorqual phylogeny. What does it represent?**
+
+```{shinylive-r}
+#| standalone: true
+#| components: [editor, viewer]
+mat_varco <- vcv.phylo(rorqual_phy)
+head(mat_varco)
+plot.phylo(rorqual_phy)
+```
+
+> The covariance matrix represents the phylogenetic distance from the root node to the last common ancestral node of a pair of species and this for each pair of species.
+
+In R, the pgls is found in the caper package:
+
+```{shinylive-r}
+#| standalone: true
+#| components: [editor, viewer]
+webr::install.packages(c("caper"))
+library(caper)
+library(caper)
+cetacea_traits$species<-rownames(cetacea_traits)
+cetacea_comp<-comparative.data(phy=cetacea_phy, data=cetacea_traits, names.col=species, vcv=TRUE, na.omit=FALSE, warn.dropped=TRUE)
+model_4<-pgls(log(age_first_reproduction_d)~log(adult_mass_g) + log(adult_body_length_mm) + freshwater, data=cetacea_comp, lambda='ML')
+model_4
+summary(model_4)
+```
+
+Here, we assumed that the phylogeny has an effect on the relationship between litter and body size. However, the evolution of the response variable might not be influenced that much by the phylogenetic tree. The advantage of the pgls approach is that you can easily estimate this effect by transforming the phylogenetic tree when estimating the pglm. The idea is to rescale the off-diagonal elements of the variance-covariance matrix obtained by the function `vcv.phylo()` by a continuous parameter $\lambda$. If $\lambda = 1$, the tree is influencing the analyses, while if $\lambda = 0$, the tree has no influence. You can see the effect of this transformation with the function `rescale()` from the `geiger` package.
+
+## End of second part
+
+## IV. Comparative diversification analysis (Optional part)
+
+Disparities in lineage diversification, i.e. clades with a large number of species compared to clades of scarce richness, are mainly attributed to differences between speciation-extinction probabilities. Estimating those differences is crucial to identify the factors influencing the repartition of biodiversity and its dynamics. Phylogenies are a powerfull tool to estimate speciation rates ($\lambda$) and extinction rates ($\mu$) and to isolate variables that explain their variations.
+
+**LTT plots and birth-death models**
+
+Lineage-through-time (LTT) is a visual representation of the temporal dynamic of lineage accumulation that can be obtained from a phylogeny:
+
+```{shinylive-r}
+#| standalone: true
+#| components: [editor, viewer]
+webr::install.packages(c("phytools"))
+library(phytools)
+library(phytools)
+cetacea_phy <- read.nexus("data/cetacea.nex")
+plotTree(cetacea_phy,ftype="off",mar=c(4.1,4.1,2.1,1.1))
+## compute the lineages through time using ltt
+cetacea_ltt<-ltt(cetacea_phy,plot=FALSE)
+## add a horizontal axis and plot label 
+axis(1,cex.axis=0.8)
+mtext("(a)",line=1,at=-1)
+## create a second plot graphing our LTT 
+plot(cetacea_ltt,mar=c(5.1,4.1,2.1,1.1),bty="n",las=1,cex.axis=0.8)
+## vertical lines at each accumulation event
+abline(v=cetacea_ltt$times, col=make.transparent("blue",0.3))
+mtext("(b)",line=1,at=-1)
+```
+
+Values of $\lambda$ and $\mu$ have an influence on the slope of LTTs. With a constant $\lambda$ and a null $\mu$ , lineages are expected to increase exponentially in time. However, with $\mu > 0$ lineage accumulation will tend to curve upward toward the tips of the tree —a phenomenon that’s usually referred to as the “pull of the present”-. Let’s do a simple simulation to illustrate the concept: In the following cell, we simulate phylogenetic trees with birth-death process using the function `pbtree()`
+
+```{shinylive-r}
+#| standalone: true
+#| components: [editor, viewer]
+ ## first simulate tree with no extinction
+tree_mu0 <- pbtree(b=0.039,n=100,t=100, method="direct")
+ ## next simulate tree with extinction
+tree_mu <- pbtree(b=0.195,d=0.156, n=100,t=100,method="direct")
+## Using present day genetic data, we can hardly include extinct species that we couldn't sample. Let's recreate the tree we would observe today
+tree_mu_recons <- drop.tip(tree_mu, getExtinct(tree_mu))
+## add a root edge (to accommodate lineages pruned before the first divergence event in the reconstructed tree)
+tree_mu_recons$root.edge <- 100-max(nodeHeights(tree_mu_recons))
+## convert root edge to an unbranching node
+tree_mu_recons <- rootedge.to.singleton(tree_mu_recons)
+ltt_mu0<-ltt(tree_mu0,plot=FALSE)
+ltt_mu<-ltt(tree_mu,plot=FALSE)
+ltt_mu_recons<-ltt(tree_mu_recons,plot=FALSE) ## graph the LTTs 
+par(lend=1,mar=c(5.1,4.1,2.1,2.1))
+plot(ltt_mu0,bty="n",log.lineages=T, col="blue", lwd=2,xlim=c(0,110),las=1,cex.axis=0.8)
+plot(ltt_mu,log.lineages=T,lty = "dotted", lwd=2,add=TRUE)
+plot(ltt_mu_recons,log.lineages=T, lwd=2,add=TRUE,col="red")
+## add a legend
+legend(x="topleft",lty=c("solid", "dotted", "solid"),lwd=2,col=c("blue","black","red"), legend=c("no extinction", "extinction (with extinct lineages)", "extinction (reconstructed)"), bty="n")
+```
+
+It’s this effect that we’ll exploit to estimate speciation and extinction rates from a reconstructed phylogenetic tree. Incomplete taxon sampling ($\rho$) affects our estimation of speciation and extinction rates and needs to be considered in our model:
+
+```{shinylive-r}
+#| standalone: true
+#| components: [editor, viewer]
+webr::install.packages(c("diversitree"))
+library(diversitree)
+library(diversitree)
+# missing extant species
+rho <- Ntip(cetacea_phy)/89
+cst_rate_model <- make.bd(tree=cetacea_phy, sampling.f=rho)
+st<-c(0.1,0.01)
+cst_rate_mle<-find.mle(func=cst_rate_model,x.init=st)
+cst_rate_mle
+```
+
+**Varying diversification rates**
+
+The assumption that speciation and extinction rates are constant throught time and along the phylogeny is a strong one. Modern models allow to relax that hypothesis and fit time-varying and clade-varying models.
+Rates can vary linearly or exponentially through time as follows:
+
+```{shinylive-r}
+#| standalone: true
+#| components: [editor, viewer]
+bvar_model<-make.bd.t(cetacea_phy,sampling.f=rho, functions=c("exp.t","constant.t"))
+st<-c(0.1,0.01,0.01)
+## optimize likelihood function
+bvar_mle<-find.mle(bvar_model,st)
+bvar_mle
+
+## extract parameter values from our fitted model
+lambda_l <- bvar_mle$par["lambda.l"]
+lambda_a <- bvar_mle$par["lambda.a"]
+mu<-bvar_mle$par["mu"]
+## create exponential or linear functions 
+b<-lambda_l*exp(-lambda_a*t) 
+d<-rep(mu,length(t))
+## set plotting parameters
+par(mar=c(5.1,4.1,1.1,2.1))
+## plot our fitted model
+plot(t,b,type="l",col="blue",lwd=3,ylim=c(0,0.15), bty="n",xlab="time",las=1,cex.axis=0.8, ylab=expression(paste("rate (",lambda," or ", mu,")")))
+lines(t,d,col="red",lwd=3)
+legend("topright",lwd=3,col=c("blue","red"), legend=c(expression(paste("speciation (",lambda, ")")),expression(paste("extinction (",mu,")"))), cex=0.8,bty="n")
+```
+
+**Q. Did we found evidence for time-variation of diversification rates? Given estimated rates, can we say that cetecean species accumulated more in recent times?**
+
+> We found evidence for time-variation of the diversication rates because we observe a decrease of the rate of speciation though time. Even if it's not the case for the rate of extinction, because the diversification rate is based on this two parameters, if we change one of them we will change the diversification rate. In this case, we can say that cetecean species did not accumulate more species in recent time (opposite trend) because we can observe less speciation in recent time than before with a constant rate of extinction.
+
+Odontoceti (toothed whales—the dolphins and their relatives34), due to their many ecological, phenotypic, and behavioral attributes that distinguish them from the rest of Cetacea, may have diversified under a different process than their whale kin. We can specifiy a shift in the diversification regime at a specific node.
+
+```{shinylive-r}
+#| standalone: true
+#| components: [editor, viewer]
+clade_model <- make.bd.split(cetacea_phy,nodes=117, sampling.f=rho)
+## optimize model using find.mle 
+clade_mle<-find.mle(clade_model,x.init=c(0.1,0.01,0.1, 0.01))
+clade_mle
+anova(clade_mle,bvar_mle)
+```
+
+**Q. Did Odontoceti accumulate faster than the rest of cetaceans? Which model describes cetacean diversification better?**
+
+> Indeed we can say that the Odontoceti accumulate faster than the rest of the cetaceans because we can observe and higer rate of speciation (lambda.2 > lambda.1) and a lower rate of extinction (mu2 < mu1). Based on the anova we can say that the second model, the one with the diversificatoion shift at a specific node describes the cetacean diversification better beacause we have a higher likelihood and a smaller AIC.
+
+**Trait dependent models**
+
+Some traits are expected to affect directly or indirectly diversification rates. SSE models (State-dependent Speciation and Extinction) allow to test for that relationship. The BiSSE model estimates the likelihood and parameters for a model considering two different rates, related with the character states. Diversitree could also test models of diversification with continuous traits (QuaSSE), multi-state characters (MuSSE) and incomplete lineage sampling.
+
+The BiSSE model involves six parameters:
+
+- Speciation rate (state 0) $\lambda_0$
+- Extinction rate (state 0) $\mu_0$
+- Rate of character state change (0 $\rightarrow$ 1)
+- Speciation rate (state 1) $\lambda_1$
+- Extinction rate (state 1) $\mu_1$
+- Rate of character state change (1 $\rightarrow$ 0)
+
+Body mass can potentially affect diversification rates because of the different life-history strategies associated with that trait. We will transform that variable into a binary character to test its influence on diversification.
+
+```{shinylive-r}
+#| standalone: true
+#| components: [editor, viewer]
+## we consider small cetaceans are those below 1000kg
+#0 -> small
+#1 -> big
+mass_bin <- as.factor(log_mass > 13.8)
+levels(mass_bin) <- c(0,1)
+
+cols<-setNames(c("salmon","lightblue"),levels(mass_bin))
+plotTree.datamatrix(cetacea_phy,as.data.frame(mass_bin), colors=list(cols),header=FALSE,fsize=0.7)
+## add legend
+legend("topright",legend=c("Small (<1000kg)", "Big (>1000kg)"),pch=22,pt.cex=1.5,pt.bg=cols,bty="n",cex=0.8)
+table(mass_bin)
+table(setNames(as.numeric(mass_bin),names(mass_bin))) #there is an error in the code (not working). We should have binary values, 0 or 1, 
+#but because of this line, we end up with 1 or 2
+table(setNames(as.numeric(as.character(mass_bin)),names(mass_bin))) #code fixed
+mass_bin <- setNames(as.numeric(as.character(mass_bin)),names(mass_bin)) # I added as.character()
+sse_model<-make.bisse(cetacea_phy,mass_bin)
+p<-starting.point.bisse(cetacea_phy)
+
+# complete model 6 parameters
+sse_mle <- find.mle(sse_model, p)
+
+# model with constant lambda
+sse_model_l <- constrain(sse_model, lambda0 ~ lambda1)
+sse_mle_l <- find.mle(sse_model_l, p)
+
+anova(sse_mle, lambda_cst = sse_mle_l)
+
+# model with constant mu
+sse_model_m <- constrain(sse_model, mu0 ~ mu1)
+sse_mle_m <- find.mle(sse_model_m, p)
+
+anova(sse_mle, mu_cst = sse_mle_m)
+
+sse_mle_m
+```
+
+**Q. How does body mass influence speciation and extinction rates?**
+
+> We can say that the body mass as an influence on speciation rate beacause the full model is better than the model with a constant lambda (lower AIC and higher likelihood), meaning that the speciation rate differ in function of the state of the body mass (small or big). But the body mass has no effect on the extinction rate because the full model and the model with a constant extinction rate are very similar (almost the same ln and AIC), so we have to chose the simple one (less parameters), meaning that the extinction rate is similar (constant), and this no matter the state of the body mass. 
+>
+>If we want to go deeper, we can also see how the lambda vary in function of the state of the body mass. Thanks to the output of this model : sse_mle_m we can see that the state "small" for the body mass is link to a higher lambda, maening that clades with a small body mass as a higher rate of speciation and a similar rate of extinction than the clades with a big body mass. In conclusion the clades with a small body mass are link with an higher rate of diversification.
+
+**Warning**
+Recent litterature demonstrated that varying rates of diversification (time dependent, clade dependent, trait dependent) are hardly identifiable with the methods presented in this session. This is aimed at giving an overview of the classic methods of diversification. New frameworks -that are more complex- have been proposed to improve identifiability of rate variation:
+
+```{shinylive-r}
+#| standalone: true
+#| components: [editor, viewer]
+
+```

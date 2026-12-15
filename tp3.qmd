@@ -1,0 +1,353 @@
+---
+title: "PCM TP3 — student"
+format:
+  html:
+    theme: cosmo
+---
+
+**Execute this cell before any work:**
+
+```{shinylive-r}
+#| standalone: true
+#| components: [editor, viewer]
+options(repr.plot.width=20, repr.plot.height=20)
+setwd("TP3_speciestree/")
+
+astral.path = "Install/astral.5.7.8.jar"
+library("AstralPlane")
+library("ape")
+```
+
+# Gene trees and species trees estimation
+
+Last week, we saw that different genes can generate conflicting phylogenies. If we want to create a phylogenetic tree that best represents a species evolutionary history, we need to integrate the discrepancies found among gene trees and find consensus phylogenies. Additionally, we need to have a good image of the uncertainties associated with species tree reconstruction.
+
+### Part 1. ASTRAL
+
+We will use ASTRAL-III to estimate clownfish species tree given a set of gene trees with the R package `AstralPlane`, which is meant to facilitate running ASTRAL-III analyses and plotting the results (https://github.com/chutter/AstralPlane). 
+
+**Open the AstralPlane github page to find the package's documentation**
+
+First, we will estimate clownfish species tree using the trees obtained for different chromosomes (see TP_phyml). We will also provide a copy of the chromosomes' trees in `./data/Chromosome_trees`
+
+We set up the analysis by providing the path to directory containing the trees and the name for the outputs and the results. For more information, see `?setupAstral`
+
+```{shinylive-r}
+#| standalone: true
+#| components: [editor, viewer]
+tree.dir = "./data/Chromosome_trees/"
+save.name = "./results/ClownfishAstralTree_Chrom"
+
+setupAstral(genetree.folder = tree.dir,
+            output.name = save.name,
+            make.polytomy = TRUE,
+            polytomy.limit = 10,
+            overwrite = TRUE)
+```
+
+Have a look at the resulting file to understand what `setupAstral`is doing. Once the needed files are prepared, we can run ASTRAL with the function `runAstral`.
+
+```{shinylive-r}
+#| standalone: true
+#| components: [editor, viewer]
+runAstral(input.genetrees = save.name,
+          output.name = save.name,
+          astral.path = astral.path,
+          astral.t = 2,
+          quiet = FALSE,
+          overwrite = TRUE)
+```
+
+Open and have a look at the result of `runAstral` (`ClownfishAstralTree_Chrom_astral.tre`). 
+
+**Q.What is the information annotated at each node?** See the documentation in [ASTRAL github](https://github.com/smirarab/ASTRAL/blob/master/astral-tutorial.md#extensive-branch-annotations) for help.
+
+We can then import the result of ASTRAL into the AstralPlane format and plot the resulting tree. We root the tree using *P.biaculeatus* as outgroup.
+
+```{shinylive-r}
+#| standalone: true
+#| components: [editor, viewer]
+outgroups = "P.biaculeatus"
+astral.data = createAstralPlane(astral.tree = save.name,
+                                outgroups = outgroups,
+                                tip.length = 1)
+
+astralProjection(astral.plane = astral.data,
+                 pie.data = "genetree", 
+                 pie.plot = T,
+                 pie.colors = c("purple", "blue", "green"), 
+                 local.posterior = F,
+                 node.label.size = 2,
+                 tip.label.size = 2,
+                 pie.chart.size = 0.8)
+nodelabels(text = round(astral.data@nodeData$pp1,2), 
+           node = astral.data@nodeData$node,
+           frame="none", adj = c(-0.3, 0.3),  cex = 2)
+```
+
+**Q. Have a look at the obtained tree. What do the branch lengths represent?**
+
+Above, we estimated the species tree using ASTRAL and the 6 chromosomes trees. However, ASTRAL needs in reality more gene trees to be able to accurately estimate the species tree. Indeed, the following warning message is printed when running the program outside nuvolos. 
+
+<span style="color:red">**You may want to ignore posterior probabilities and other statistics related to the branches because the effective number of genes impacting it is only 6</span>**
+
+We provided in `./data/Gene_trees/` a total of 300 gene trees for clownfishes. The file is already in the needed ASTRAL format. Estimate again the clownfish species tree with ASTRAL, this time using these 300 gene trees. Plot the resulting species tree.
+
+```{shinylive-r}
+#| standalone: true
+#| components: [editor, viewer]
+runAstral(input.genetrees = "./data/Gene_trees/ClownfishGeneTrees.300Trees.trees",
+          output.name = "./results/ClownfishAstralTree_GeneTrees",
+          astral.path = astral.path,
+          astral.t = 2,
+          quiet = FALSE,
+          load.tree = FALSE,
+          multi.thread = TRUE,
+          overwrite = FALSE,
+          memory = "2g")
+
+astral.data = createAstralPlane(astral.tree = "./results/ClownfishAstralTree_GeneTrees",
+                                outgroups = "P.biaculeatus",
+                                tip.length = 1)
+
+astralProjection(astral.plane = astral.data,
+                 pie.data = "genetree", 
+                 pie.plot = T,
+                 pie.colors = c("purple", "blue", "green"), 
+                 local.posterior = F,
+                 node.label.size = 2,
+                 tip.label.size = 1,
+                 pie.chart.size = 0.8)
+nodelabels(text = round(astral.data@nodeData$pp1,2), 
+           node = astral.data@nodeData$node,
+           frame="none", adj = c(-0.3, 0.3),  cex = 2)
+```
+
+**Q. What differences can you see between the species tree obtained with these 300 gene trees and the one obtained above with only 6 chromosomal trees?**
+
+### Part 2. StarBEAST2
+
+We will use a full Bayesian framework for species tree estimation. The
+statistical approach is called BEAST2 (see [Heled and
+Drummond, 2010; Mol Biol Evol](https://doi.org/10.1093/molbev/msp274)).  We
+will infer the species tree of clownfish that is most probable given the
+multi-locus sequence data available from last practical (alignments of chromosomes 02, 08, 10, 18, 22 and the mitochondrial DNA, for a total of six loci).
+
+For more up to date information, check out the github: https://github.com/genomescale/starbeast2
+
+### Option 1. I want to do the practical with a graphical interface, on my computer (but I have to install Beast)
+
+You will need to install the following software available : [BEAST2](http://www.beast2.org) and [Tracer](https://github.com/beast-dev/tracer/releases).
+
+**Setting up and running the analyses**
+
+`BEAST2` uses a specific *XML* format, but there is a software called `BEAUti` to easily create the input data file.
+
+Once you have the data in your home directory, you can start the analyses.
+
+1.  Open `BEAUti` and install the package `StarBeast2` (menu `File` $\rightarrow$ `Manage packages`). You might have to restart `BEAUti`
+
+2.  In `BEAUti`, select `File` $\rightarrow$ `Template` and choose `StarBeast2`
+
+3.  Import successively the six DNA regions for the clownfish (drop the files or click the '+' at the bottom of the window).
+    It can read directly the `fasta` files, but make sure that it load the data as **nucleotides**.
+
+4.  The DNA regions are all from different chromosomes and we can expect recombination to happen between them.
+    We should thus unlink the topologies for each of these regions (column `Tree` in the `Partitions` tab).
+
+5.  Set `Taxon sets` to define the different species that we have.
+    You can use the `Guess` button for this, click the `split on character` and enter "." and take group 2.
+
+6.  Leave the `Gene Ploidy` level to 2.0 for the nuclear DNA and to 1.0 for the mtDNA.
+
+7.  Leave the `Population Model` to the default value, which is called `Analytical Population Size Integration`.
+
+8.  Set the `Site Model` for each DNA region to what was estimated for the PhyML analyses.
+    Take particular care to the following parameters:
+
+    -   do not estimate the substitution rate. It should be normalized to 1 as explained in the first part of the lecture.
+
+    -   if the model uses a Gamma distribution, set the `Gamma Category Count` to 4 and estimate the `Shape` parameter.
+
+    -   if the model uses a proportion of invariant sites, change this proportion to 0.5 and click the `estimate` button on the right of the window.
+
+9.  Set the `Clock Model` by assuming a strict clock (for simplicity).
+    We will not estimate the rate for each DNA region.
+
+10. Leave the `Priors` and `MCMC` to the default values
+
+11. Save the `BEAST2` XML file, but leave the `BEAUti` software open.
+
+12. Run `BEAST2`
+
+```{shinylive-r}
+#| standalone: true
+#| components: [editor, viewer]
+
+```
+
+Once the analysis is done, check the log file created by `BEAST2` in the software `Tracer`.
+See the documentation at [Analysing BEAST output using Tracer](https://beast.community/analysing_beast_output).
+
+If the MCMC run looks fine, summarize the sample of plausible trees using the software `TreeAnnotator`, which is found in the `BEAST2` folder.
+
+1.  Set the burnin based on the `Tracer` output
+
+2.  Set the posterior probability limit to 0.5 (we don't want clades that appear in less than 50% of the trees)
+
+3.  Select the `Maximum clade credibility tree` and `Median heights` for node heights.
+
+4.  Use the species trees as input.
+
+5.  Visualize the resulting species tree using `FigTree`, `Seaview`, or with `R` as seen in the first practical.
+
+6.  Do the same for each of the gene trees.
+
+```{shinylive-r}
+#| standalone: true
+#| components: [editor, viewer]
+
+```
+
+### Questions
+-    Is the species obtained by `BEAST2` the same as the `PhyML` trees? Why?
+
+-    Is the species obtained by `BEAST2` the same as the `ASTRAL` tree? Why?
+
+-   Which gene trees are incongruent with the species tree?
+
+```{shinylive-r}
+#| standalone: true
+#| components: [editor, viewer]
+
+```
+
+###  Option 2. I want to do the pratical in command line, on nuvolos
+
+We first just check that beast is installed, and which version. Then we add the module  StarBEAST2 that will be necessary for our analysis.
+
+```{shinylive-r}
+#| standalone: true
+#| components: [editor, viewer]
+options(repr.plot.width=16, repr.plot.height=8)
+
+# exec_shell is a function that will be used to execute a shell command
+exec_shell <- function(shell_command){cat(system(shell_command, intern=TRUE), sep='\n')}
+exec_shell("beast -version")
+# This should not bee needed
+#exec_shell("packagemanager -add StarBEAST2")
+#exec_shell("packagemanager -add starbeast2")
+```
+
+Unfortunately, the software `BEAUti` necessary to the generate the configuration input file requires a graphical interface, and thus cannot run on nuvolos.
+We have already created this file `data/clownfish.xml`, open the file as a text file to see what it contains.
+See the section [Setting up and running the analyses](#Setting-up-and-running-the-analyses) in option 2 to see how this file has been generated with `BEAUti`.
+
+
+Run beast with the file `data/clownfish.xml`, you can make test in the terminal (`File` $\rightarrow$ `New` $\rightarrow$ `Terminal`) before pasting the final command in the Jupyter Notebook.
+
+The help message for beast is the following:
+
+```
+Usage: beast [-window] [-options] [-working] [-seed] [-prefix <PREFIX>] [-statefile <STATEFILE>] [-overwrite] [-resume] [-validate] [-errors <i>] [-threads <i>] [-java] [-noerr] [-loglevel <LEVEL>] [-instances <i>] [-beagle] [-beagle_info] [-beagle_order <order>] [-beagle_CPU] [-beagle_GPU] [-beagle_SSE] [-beagle_single] [-beagle_double] [-beagle_scaling <default|none|dynamic|always>] [-help] [-version] [-strictversions] [-D <DEFINITIONS>] [-DF <DEFINITIONFILE>] [-DFout <DEFINITIONRESULTFILE>] [-sampleFromPrior] [<input-file-name>]
+    -window Provide a console window
+    -options Display an options dialog
+    -working Change working directory to input file's directory
+    -seed Specify a random number generator seed
+    -prefix Specify a prefix for all output log filenames
+    -statefile Specify the filename for storing/restoring the state
+    -overwrite Allow overwriting of log files
+    -resume Allow appending of log files
+    -validate Parse the XML, but do not run -- useful for debugging XML
+    -errors Specify maximum number of numerical errors before stopping
+    -threads The number of computational threads to use (default 1), -1 for number of cores
+    -java Use Java only, no native implementations
+    -noerr Suppress all output to standard error
+    -loglevel error,warning,info,debug,trace
+    -instances divide site patterns amongst number of threads (use with -threads option)
+    -beagle Use beagle library if available
+    -beagle_info BEAGLE: show information on available resources
+    -beagle_order BEAGLE: set order of resource use
+    -beagle_CPU BEAGLE: use CPU instance
+    -beagle_GPU BEAGLE: use GPU instance if available
+    -beagle_SSE BEAGLE: use SSE extensions if available
+    -beagle_single BEAGLE: use single precision if available
+    -beagle_double BEAGLE: use double precision if available
+    -beagle_scaling BEAGLE: specify scaling scheme to use
+    -help Print this information and stop
+    -version Print version and stop
+    -strictversions Use only package versions as specified in the 'required' attribute
+    -D attribute-value pairs to be replaced in the XML, e.g., -D "arg1=10,arg2=20"
+    -DF as -D, but attribute-value pairs defined in file in JSON format
+    -DFout BEAST XML file written when -DF option is used
+    -sampleFromPrior samples from prior for MCMC analysis (by adding sampleFromPrior="true" in the first run element)
+
+  Example: beast test.xml
+  Example: beast -window test.xml
+  Example: beast -help
+```
+
+<span style="color:red">**Note: For the length of the TP, we've edited the number of iterations (MCMC runs) to 5 million but if you're running on your data, this should run for longer until it converges.**
+
+### Running BEAST takes time (approx 30 min), do NOT refresh the kernel otherwise you will lose EVERYTHING.
+
+```{shinylive-r}
+#| standalone: true
+#| components: [editor, viewer]
+exec_shell("beast -prefix results/ data/clownfish.xml")
+```
+
+Summarize the sample of plausible trees using the software `treeannotator`, see the documentation [here](https://beast.community/treeannotator).
+
+1. Set the burnin to 10%.
+
+2. Set the posterior probability limit to 0.5 (we don't want clades that appear in less than 50% of the trees)
+
+3. Select the `Maximum clade credibility tree` and `Median heights` for node heights.
+
+4. Use the species trees as input.
+
+5. Visualize the resulting species tree as seen in the first practical.
+
+6. Do the same for each of the gene trees.
+
+The help message for treeannotator is the following:
+
+```
+Usage: treeannotator [-heights <keep|median|mean|ca>] [-burnin <i>] [-b <i>] [-limit <r>] [-target <target_file_name>] [-help] [-forceDiscrete] [-lowMem] [-hpd2D <r>] [-nohpd2D] [-noSA] <input-file-name> [<output-file-name>]
+    -heights one of 'ca' (default), 'median', 'mean' or 'keep'
+    -burnin the percentage of states to be considered as 'burn-in'
+    -b the percentage of states to be considered as 'burn-in'
+    -limit the minimum posterior probability for a node to be annotated
+    -target specifies a user target tree to be annotated
+    -help option to print this message
+    -forceDiscrete forces integer traits to be treated as discrete traits.
+    -lowMem use less memory, which is a bit slower.
+    -hpd2D the HPD interval to be used for the bivariate traits
+    -nohpd2D suppress calculation of HPD intervals for the bivariate traits
+    -noSA interpret the tree set as begin from a not being from a sampled ancestor analysis, even if there are zero branch lengths in the tree set
+
+  Example: treeannotator test.trees out.txt
+  Example: treeannotator -burnin 10 -heights mean test.trees out.txt
+  Example: treeannotator -burnin 20 -target map.tree test.trees out.txt
+```
+
+```{shinylive-r}
+#| standalone: true
+#| components: [editor, viewer]
+
+```
+
+### Questions
+-    Is the species obtained by `BEAST2` the same as the `PhyML` trees? Why?
+
+-    Is the species obtained by `BEAST2` the same as the `ASTRAL` tree? Why?
+
+-   Which gene trees are incongruent with the species tree?
+
+```{shinylive-r}
+#| standalone: true
+#| components: [editor, viewer]
+
+
+```
