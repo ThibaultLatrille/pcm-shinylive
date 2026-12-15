@@ -1,6 +1,8 @@
 project:
   type: website
   output-dir: _site
+  resources:
+    - "TP*/**"
 
 website:
   title: "PCM — Phylogenetic Comparative Methods (browser edition)"
